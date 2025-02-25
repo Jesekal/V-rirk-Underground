@@ -27,15 +27,18 @@ public class RoomComponent extends JComponent {
 
     @Override
     public Dimension getPreferredSize() {
-	return Toolkit.getDefaultToolkit().getScreenSize();		//skärmstorlek
+	return Toolkit.getDefaultToolkit().getScreenSize();		//screensize
     }
 
     @Override
     protected void paintComponent(Graphics g) {
-	//fyller fönstret med brunt
+	//paint out deafult color of room and player
+	Player player = room.getPlayer();
 	super.paintComponent(g);
 	g.setColor(this.room.getColor());
 	g.fillRect(0, 0, getWidth(), getHeight());
+	g.setColor(player.getColor());
+	g.fillRect(player.getX(), player.getY(), player.getWidth(), player.getHeight());
     }
 }
 

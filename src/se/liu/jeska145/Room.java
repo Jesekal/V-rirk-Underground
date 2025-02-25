@@ -7,6 +7,7 @@ public class Room
     private int height;
     private int width;
     private Color color;
+    private Player player;
 
     public Room(final int width, final int height, final Color color) {
 	this.height = height;
@@ -24,6 +25,14 @@ public class Room
 
     public Color getColor() {
 	return color;
+    }
+
+    public Player getPlayer() {
+	return player;
+    }
+
+    public void setPlayer(final Player player) {
+	this.player = player;
     }
 
     private boolean isBorderCollison(Entity body) {
