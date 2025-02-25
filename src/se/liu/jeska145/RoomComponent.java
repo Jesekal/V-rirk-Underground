@@ -30,6 +30,10 @@ public class RoomComponent extends JComponent {
 	return Toolkit.getDefaultToolkit().getScreenSize();		//screensize
     }
 
+    public static Dimension getScreenSize() {
+	return Toolkit.getDefaultToolkit().getScreenSize();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
 	//paint out deafult color of room and player

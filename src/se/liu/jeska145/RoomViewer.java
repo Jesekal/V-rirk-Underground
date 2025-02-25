@@ -18,7 +18,7 @@ public class RoomViewer {
 	frame = new JFrame("Dungeon Crawl - Room");
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.setLayout(new BorderLayout());
-
+	frame.setUndecorated(true);	//removes top bar
 	frame.add(roomComponent, BorderLayout.CENTER);
 
 	frame.pack();
