@@ -54,7 +54,12 @@ public class Room
 	    break;
 	    case RIGHT: player.setPosition(currentX + player.getSpeed(), currentY);
 	    break;
-	    case null, default:	throw new IllegalArgumentException("Unexpected direction: " + direction);
+	    default:
+		throw new IllegalArgumentException("Unexpected direction: " + direction);
+	}
+	if (isBorderCollison(player)) {
+	    //Flytta tillbaka ifall gick utanför
+	    player.setPosition(currentX, currentY);
 	}
 	notifyListeners();
     }

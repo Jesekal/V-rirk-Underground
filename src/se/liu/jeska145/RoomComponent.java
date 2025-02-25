@@ -23,6 +23,34 @@ public class RoomComponent extends JComponent implements RoomListener{
 		System.exit(0);
 	    }
 	});
+	in.put(KeyStroke.getKeyStroke("UP"), "moveUp");
+	act.put("moveUp", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		room.movePlayer(Direction.UP);
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("DOWN"), "moveDown");
+	act.put("moveDown", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		room.movePlayer(Direction.DOWN);
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("LEFT"), "moveLeft");
+	act.put("moveLeft", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		room.movePlayer(Direction.LEFT);
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("RIGHT"), "moveRight");
+	act.put("moveRight", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		room.movePlayer(Direction.RIGHT);
+	    }
+	});
     }
 
     @Override

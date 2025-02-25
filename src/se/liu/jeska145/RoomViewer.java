@@ -29,7 +29,7 @@ public class RoomViewer {
 	final Action doOneStep = new AbstractAction() {
 	    @Override
 	    public void actionPerformed(ActionEvent e) {
-		room.movePlayer(Direction.UP);
+		//room.movePlayer(Direction.UP);
 	    }
 	};
 
