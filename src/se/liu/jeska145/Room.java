@@ -57,6 +57,10 @@ public class Room
     private void updateEnemies() {
 	for (Enemy enemy: enemies) {
 	    enemy.update(player.getX(), player.getY());
+	    if (entityCollision(enemy, player)) {
+		player.changeHp(enemy.getDamage() * -1);
+		System.out.println(player.getHp());
+	    }
 	}
     }
 
@@ -79,7 +83,7 @@ public class Room
 		throw new IllegalArgumentException("Unexpected direction: " + direction);
 	}
 	if (isBorderCollison(player)) {
-	    //Flytta tillbaka ifall gick utanför
+	    //Move back if went outside
 	    player.setPosition(currentX, currentY);
 	}
 	notifyListeners();
@@ -95,6 +99,22 @@ public class Room
 	}
     }
 
+    private boolean entityCollision(Entity entity1, Entity entity2) {
+	int x1 = entity1.getX();
+	int y1 = entity1.getY();
+	int w1 = entity1.getWidth();
+	int h1 = entity1.getHeight();
+
+	int x2 = entity2.getX();
+	int y2 = entity2.getY();
+	int w2 = entity2.getWidth();
+	int h2 = entity2.getHeight();
+
+	boolean xOverlap = x1 < x2 + w2 && x1 + w1 > x2;
+	boolean yOverlap = y1 < y2 + h2 && y1 + h1 > y2;
+
+	return xOverlap && yOverlap;
+    }
 
     private boolean isBorderCollison(Entity body) {
 	return body.getX() < 0 || body.getY() < 0 ||

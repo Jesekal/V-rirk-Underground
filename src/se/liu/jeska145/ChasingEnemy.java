@@ -9,6 +9,7 @@ public class ChasingEnemy extends Enemy
     public ChasingEnemy(final int x, final int y, final int width, final int height, final Color color) {
 	super(x, y, width, height, color);
 	this.speed = 3;
+	setDamage(1);
     }
 
     @Override public void update(final int playerX, final int playerY) {
