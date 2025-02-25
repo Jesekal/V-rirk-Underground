@@ -12,6 +12,7 @@ public class RoomViewer {
     public RoomViewer(final Room room) {
 	this.room = room;
 	roomComponent = new RoomComponent(room);
+	room.addRoomListener(roomComponent);
     }
 
     public void show() {
@@ -28,6 +29,7 @@ public class RoomViewer {
 	final Action doOneStep = new AbstractAction() {
 	    @Override
 	    public void actionPerformed(ActionEvent e) {
+		room.movePlayer(Direction.UP);
 	    }
 	};
 

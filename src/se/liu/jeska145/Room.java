@@ -1,6 +1,8 @@
 package se.liu.jeska145;
 
-import java.awt.*;
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Room
 {
@@ -8,11 +10,13 @@ public class Room
     private int width;
     private Color color;
     private Player player;
+    private List<RoomListener> listeners;
 
     public Room(final int width, final int height, final Color color) {
 	this.height = height;
 	this.width = width;
 	this.color = color;
+	this.listeners = new ArrayList<>();
     }
 
     public int getHeight() {
@@ -34,6 +38,37 @@ public class Room
     public void setPlayer(final Player player) {
 	this.player = player;
     }
+
+    public void movePlayer(Direction direction) {
+	if (direction == null) {
+	    throw new IllegalArgumentException("Direction cannot be null");
+	}
+	int currentX = player.getX();
+	int currentY = player.getY();
+	switch (direction) {
+	    case UP: player.setPosition(currentX, currentY - player.getSpeed());
+	    break;
+	    case DOWN: player.setPosition(currentX, currentY + player.getSpeed());
+	    break;
+	    case LEFT: player.setPosition(currentX - player.getSpeed(), currentY);
+	    break;
+	    case RIGHT: player.setPosition(currentX + player.getSpeed(), currentY);
+	    break;
+	    case null, default:	throw new IllegalArgumentException("Unexpected direction: " + direction);
+	}
+	notifyListeners();
+    }
+
+    public void addRoomListener(RoomListener rl) {
+	listeners.add(rl);
+    }
+
+    private void notifyListeners() {
+	for (RoomListener listener : listeners) {
+	    listener.roomChanged();
+	}
+    }
+
 
     private boolean isBorderCollison(Entity body) {
 	return body.getX() < 0 || body.getY() < 0 ||

@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class RoomComponent extends JComponent {
+public class RoomComponent extends JComponent implements RoomListener{
     private Room room;
 
     public RoomComponent(Room room) {
@@ -43,6 +43,10 @@ public class RoomComponent extends JComponent {
 	g.fillRect(0, 0, getWidth(), getHeight());
 	g.setColor(player.getColor());
 	g.fillRect(player.getX(), player.getY(), player.getWidth(), player.getHeight());
+    }
+
+    @Override public void roomChanged() {
+	repaint();
     }
 }
 
