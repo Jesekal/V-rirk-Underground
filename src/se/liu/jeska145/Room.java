@@ -25,4 +25,10 @@ public class Room
     public Color getColor() {
 	return color;
     }
+
+    private boolean isBorderCollison(Entity body) {
+	return body.getX() < 0 || body.getY() < 0 ||
+	       body.getX() + body.getWidth() > width ||
+	       body.getY() + body.getHeight() > height;
+    }
 }
