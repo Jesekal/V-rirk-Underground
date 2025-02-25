@@ -29,11 +29,11 @@ public class RoomViewer {
 	final Action doOneStep = new AbstractAction() {
 	    @Override
 	    public void actionPerformed(ActionEvent e) {
-		//room.movePlayer(Direction.UP);
+		room.tick();
 	    }
 	};
 
-	timer = new Timer(500, doOneStep);
+	timer = new Timer(50, doOneStep);
 	timer.setCoalesce(true);
 	timer.start();
     }

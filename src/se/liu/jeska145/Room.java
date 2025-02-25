@@ -9,14 +9,16 @@ public class Room
     private int height;
     private int width;
     private Color color;
-    private Player player;
+    private Player player = null;
     private List<RoomListener> listeners;
+    private List<Enemy> enemies;
 
     public Room(final int width, final int height, final Color color) {
 	this.height = height;
 	this.width = width;
 	this.color = color;
 	this.listeners = new ArrayList<>();
+	this.enemies = new ArrayList<>();
     }
 
     public int getHeight() {
@@ -35,8 +37,27 @@ public class Room
 	return player;
     }
 
+    public List<Enemy> getEnemies() {
+	return enemies;
+    }
+
     public void setPlayer(final Player player) {
 	this.player = player;
+    }
+
+    public void tick() {
+	updateEnemies();
+	notifyListeners();
+    }
+
+    public void addEnemy(final Enemy enemy) {
+	enemies.add(enemy);
+    }
+
+    private void updateEnemies() {
+	for (Enemy enemy: enemies) {
+	    enemy.update(player.getX(), player.getY());
+	}
     }
 
     public void movePlayer(Direction direction) {
