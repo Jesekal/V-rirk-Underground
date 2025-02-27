@@ -8,7 +8,10 @@ public class Player extends Entity
     private int speed = 5;
     private int hp = 100;
     public Player(final int x, final int y, final int width, final int height, final Color color) {
-	super(x, y, width, height, color);
+	super(x, y);
+	this.width = width;
+	this.height = height;
+	this.color = color;
     }
 
 

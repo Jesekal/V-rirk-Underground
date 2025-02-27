@@ -6,7 +6,10 @@ public abstract class Enemy extends Entity
 {
     protected int damage;
     protected Enemy(final int x, final int y, final int width, final int height, final Color color) {
-	super(x, y, width, height, color);
+	super(x, y);
+	this.width = width;
+	this.height = height;
+	this.color = color;
     }
 
 
