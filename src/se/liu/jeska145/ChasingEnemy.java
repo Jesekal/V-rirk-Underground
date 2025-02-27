@@ -2,7 +2,7 @@ package se.liu.jeska145;
 
 import java.awt.*;
 
-public class ChasingEnemy extends Enemy
+public class ChasingEnemy extends Enemy implements AngleGetter
 {
     private int speed;
 
@@ -25,11 +25,13 @@ public class ChasingEnemy extends Enemy
 	    setPosition(playerX, playerY);
 	    return; 	//break
 	}
-	double xDir = xDiff / dist;
-	double yDir = yDiff / dist;
 
-	int newX = (int) Math.round(getX() + 5 * xDir);
-	int newY = (int) Math.round(getY() + 5 * yDir);
+	float angle = getAngle(playerX, playerY);
+
+	int newX = (int) Math.round(getX() + Math.cos(angle) * speed);
+	int newY = (int) Math.round(getY() + Math.sin(angle) * speed);
+
+
 
 	setPosition(newX, newY);
 
