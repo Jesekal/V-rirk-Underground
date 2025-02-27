@@ -2,6 +2,7 @@ package se.liu.jeska145;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Room
@@ -55,13 +56,19 @@ public class Room
     }
 
     private void updateEnemies() {
-	for (Enemy enemy: enemies) {
+	Iterator<Enemy> it = enemies.iterator();
+	while (it.hasNext()) {
+	    Enemy enemy = it.next();
 	    enemy.update(player.getX(), player.getY());
 	    if (entityCollision(enemy, player)) {
 		player.changeHp(enemy.getDamage() * -1);
 		System.out.println(player.getHp());
 	    }
+//	    if (enemy.isDead()) {
+//		it.remove();
+//	    }
 	}
+
     }
 
     public void movePlayer(Direction direction) {

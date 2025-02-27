@@ -14,4 +14,13 @@ public class Arrow extends Projectile
 	x += (int) Math.cos(angle) * speed;
 	y += (int) Math.sin(angle) * speed;
     }
+
+    @Override public void borderCollision() {
+
+    }
+
+    @Override public void entityCollision(final Entity other) {
+
+    }
+
 }

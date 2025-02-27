@@ -23,4 +23,8 @@ public abstract class Projectile extends Entity
     public void turn(float angle) {
 	angle += this.angle;
     }
+
+    public abstract void borderCollision();
+
+    public abstract void entityCollision(Entity other);
 }
