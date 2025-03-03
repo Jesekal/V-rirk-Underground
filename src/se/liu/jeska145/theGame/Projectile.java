@@ -1,6 +1,4 @@
-package se.liu.jeska145;
-
-import java.awt.*;
+package se.liu.jeska145.theGame;
 
 public abstract class Projectile extends Entity
 {

@@ -1,4 +1,4 @@
-package se.liu.jeska145;
+package se.liu.jeska145.theGame;
 
 import java.awt.Color;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package se.liu.jeska145;
+package se.liu.jeska145.theGame;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;

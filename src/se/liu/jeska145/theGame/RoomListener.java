@@ -1,4 +1,4 @@
-package se.liu.jeska145;
+package se.liu.jeska145.theGame;
 
 public interface RoomListener
 {
