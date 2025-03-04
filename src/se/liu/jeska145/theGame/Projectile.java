@@ -1,19 +1,20 @@
 package se.liu.jeska145.theGame;
 
+import java.awt.*;
+
 public abstract class Projectile extends Entity
 {
-    private float angle = 0;
-    private float speed = 0;
-    private boolean friendly = false;
+    protected float angle = 0;
+    protected float speed = 0;
+    protected boolean friendly = false;
 
-    protected Projectile(final int x, final int y, final float angle, final float speed, final boolean friendly)
+
+    protected Projectile(final int x, final int y, final int width, final int height, final Color color, final float angle, final float speed, final boolean friendly)
     {
-	super(x, y);
+	super(x, y, width, height, color);
 	this.angle = angle;
 	this.speed = speed;
 	this.friendly = friendly;
-	this.width = 10;
-	this.height = 10;
     }
 
     public abstract void update();

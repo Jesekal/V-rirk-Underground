@@ -6,10 +6,9 @@ public class ChasingEnemy extends Enemy implements AngleGetter
 {
     private int speed;
 
-    public ChasingEnemy(final int x, final int y, final int width, final int height, final Color color) {
-	super(x, y, width, height, color);
+    public ChasingEnemy(int x, int y, int width, int height, Color color, int damage) {
+	super(x, y, width, height, color, damage);
 	this.speed = 3;
-	setDamage(1);
     }
 
     @Override public void update(final int playerX, final int playerY) {

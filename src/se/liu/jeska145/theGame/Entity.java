@@ -9,11 +9,14 @@ public abstract class Entity
     protected int y;
     protected int width;
     protected int height;
-    protected Color color = null;
+    protected Color color;
 
-    protected Entity(int x, int y) {
+    public Entity(int x, int y, int width, int height, Color color) {
 	this.x = x;
 	this.y = y;
+	this.width = width;
+	this.height = height;
+	this.color = color;
     }
 
 

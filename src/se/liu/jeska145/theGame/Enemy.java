@@ -5,11 +5,10 @@ import java.awt.*;
 public abstract class Enemy extends Entity
 {
     protected int damage;
-    protected Enemy(final int x, final int y, final int width, final int height, final Color color) {
-	super(x, y);
-	this.width = width;
-	this.height = height;
-	this.color = color;
+
+    public Enemy(int x, int y, int width, int height, Color color, int damage) {
+	super(x, y, width, height, color);
+	this.damage = damage;
     }
 
 
