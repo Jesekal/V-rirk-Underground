@@ -125,10 +125,15 @@ public class RoomComponent extends JComponent implements RoomListener{
 	g.fillRect(0, 0, getWidth(), getHeight());
 	g.setColor(player.getColor());
 	g.fillRect(player.getX(), player.getY(), player.getWidth(), player.getHeight());
-	//paint all enemies
+	//paint all entities
 	for (Enemy e : room.getEnemies()) {
 	    g.setColor(e.getColor());
 	    g.fillRect(e.getX(), e.getY(), e.getWidth(), e.getHeight());
+	}
+	for (Projectile p : room.getProjectiles())
+	{
+	    g.setColor(p.getColor());
+	    g.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
 	}
     }
 

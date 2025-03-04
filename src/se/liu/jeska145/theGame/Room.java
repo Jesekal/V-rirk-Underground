@@ -13,6 +13,7 @@ public class Room
     private Player player = null;
     private List<RoomListener> listeners;
     private List<Enemy> enemies;
+    private List<Projectile> projectiles;
     private EntityMaker entityMaker;
 
     public Room(final int width, final int height, final Color color) {
@@ -21,6 +22,7 @@ public class Room
 	this.color = color;
 	this.listeners = new ArrayList<>();
 	this.enemies = new ArrayList<>();
+	this.projectiles = new ArrayList<>();
 	this.entityMaker = new EntityMaker();
     }
 
@@ -44,24 +46,37 @@ public class Room
 	return enemies;
     }
 
+    public List<Projectile> getProjectiles() {
+	return projectiles;
+    }
+
     public void setPlayer(final Player player) {
 	this.player = player;
     }
 
     public void tick() {
 	updateEnemies();
+	updateProjectiles();
+	player.shoot(getWidth()/2,getHeight()/2);
 	notifyListeners();
     }
 
-    public void createEntityAtPosition(final EntityType type, final int x, final int y) {
-	Entity entity = entityMaker.createEntityAtPosition(type, x, y);
-	if (entity instanceof Enemy) {
-	    addEnemy((Enemy) entity);
-	}
+    public void createEnemyAtPosition(final EntityType type, final int x, final int y) {
+	Enemy enemy = entityMaker.createEnemyAtPosition(type, x, y);
+	addEnemy(enemy);
+    }
+
+    public void createProjectileAtPosition(final EntityType type, final int x, final int y, final float angle) {
+	Projectile projectile = entityMaker.createProjectileAtPosition(type, x, y, angle);
+	addProjectile(projectile);
     }
 
     private void addEnemy(final Enemy enemy) {
 	enemies.add(enemy);
+    }
+
+    private void addProjectile(final Projectile projectile) {
+	projectiles.add(projectile);
     }
 
     private void updateEnemies() {
@@ -71,13 +86,27 @@ public class Room
 	    enemy.update(player.getX(), player.getY());
 	    if (entityCollision(enemy, player)) {
 		player.changeHp(enemy.getDamage() * -1);
+		enemy.setDead(true);
 		System.out.println(player.getHp());
 	    }
-//	    if (enemy.isDead()) {
-//		it.remove();
-//	    }
+	    if (enemy.isDead()) {
+		it.remove();
+	    }
 	}
+    }
 
+    private void updateProjectiles() {
+	Iterator<Projectile> it = projectiles.iterator();
+	while (it.hasNext()) {
+	    Projectile projectile = it.next();
+	    projectile.update();
+	    if (isBorderCollison(projectile)) {
+		projectile.borderCollision();
+	    }
+	    if (!projectile.isActive()) {
+		it.remove();
+	    }
+	}
     }
 
     public void movePlayer(Direction direction) {
@@ -89,16 +118,12 @@ public class Room
 	switch (direction) {
 	    case UP:
 		player.setPosition(currentX, currentY - player.getSpeed());
-		System.out.println("moving " + direction);
 	    break;
 	    case DOWN: player.setPosition(currentX, currentY + player.getSpeed());
-		System.out.println("moving " + direction);
 	    break;
 	    case LEFT: player.setPosition(currentX - player.getSpeed(), currentY);
-		System.out.println("moving " + direction);
 	    break;
 	    case RIGHT: player.setPosition(currentX + player.getSpeed(), currentY);
-		System.out.println("moving " + direction);
 	    break;
 	    default:
 		throw new IllegalArgumentException("Unexpected direction: " + direction);

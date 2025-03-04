@@ -14,7 +14,7 @@ public class Arrow extends Projectile
     }
 
     @Override public void borderCollision() {
-
+	this.active = false;
     }
 
     @Override public void entityCollision(final Entity other) {
