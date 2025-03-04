@@ -79,7 +79,12 @@ public class Room
     }
 
     public void userShootRequest () {
-	player.shoot(getWidth()/2,getHeight()/2);
+	Position closest = getClosestEnemy();
+	if (closest != null) {
+	    int targetX = closest.getX();
+	    int targetY = closest.getY();
+	    player.shoot(targetX, targetY);
+	}
     }
 
     private void updateEnemies() {
@@ -153,6 +158,23 @@ public class Room
 	for (RoomListener listener : listeners) {
 	    listener.roomChanged();
 	}
+    }
+
+    private Position getClosestEnemy() {
+	//Returns the position of the enemy closest to the player
+	Position closest = null;
+	int minDistance = Integer.MAX_VALUE;
+	for (final Enemy enemy : enemies) {
+	    Position enemyPosition = enemy.getPosition();
+	    int xDiff = enemyPosition.getX() - player.getX();
+	    int yDiff = enemyPosition.getY() - player.getY();
+	    int diagonal = (int) Math.sqrt(xDiff * xDiff + yDiff * yDiff);
+	    if (diagonal < minDistance) {
+		minDistance = diagonal;
+		closest = enemyPosition;
+	    }
+	}
+	return closest;
     }
 
     private boolean entityCollision(Entity entity1, Entity entity2) {
