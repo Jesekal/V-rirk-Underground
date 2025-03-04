@@ -21,6 +21,10 @@ public abstract class Projectile extends Entity
 
     public abstract void update();
 
+    public boolean isFriendly() {
+	return friendly;
+    }
+
     public void turn(float angle) {
 	angle += this.angle;
     }

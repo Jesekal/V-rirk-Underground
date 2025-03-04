@@ -18,7 +18,10 @@ public class Arrow extends Projectile
     }
 
     @Override public void entityCollision(final Entity other) {
-
+	if (other instanceof Enemy) {
+	    ((Enemy) other).setDead(true);
+	    this.active = false;
+	}
     }
 
 }

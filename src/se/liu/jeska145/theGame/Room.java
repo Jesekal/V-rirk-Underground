@@ -86,7 +86,7 @@ public class Room
 	    enemy.update(player.getX(), player.getY());
 	    if (entityCollision(enemy, player)) {
 		player.changeHp(enemy.getDamage() * -1);
-		enemy.setDead(true);
+		//enemy.setDead(true);
 		System.out.println(player.getHp());
 	    }
 	    if (enemy.isDead()) {
@@ -102,6 +102,13 @@ public class Room
 	    projectile.update();
 	    if (isBorderCollison(projectile)) {
 		projectile.borderCollision();
+	    }
+	    if (projectile.isFriendly()) {
+		for (final Enemy enemy : enemies) {
+		    if (entityCollision(projectile, enemy)) {
+			projectile.entityCollision(enemy);
+		    }
+		}
 	    }
 	    if (!projectile.isActive()) {
 		it.remove();
