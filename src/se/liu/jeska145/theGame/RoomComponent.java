@@ -11,6 +11,7 @@ public class RoomComponent extends JComponent implements RoomListener{
     private boolean downPressed = false;
     private boolean leftPressed = false;
     private boolean rightPressed = false;
+    private boolean enterPressed = false;
 
     public RoomComponent(Room room) {
 	this.room = room;
@@ -20,6 +21,21 @@ public class RoomComponent extends JComponent implements RoomListener{
     private void setupKeyBindings() {
 	InputMap in = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
 	ActionMap act = getActionMap();
+
+	in.put(KeyStroke.getKeyStroke("pressed ENTER"), "enterPressed");
+	act.put("enterPressed", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		enterPressed = true;
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("released ENTER"), "enterReleased");
+	act.put("enterReleased", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		enterPressed = false;
+	    }
+	});
 
 	in.put(KeyStroke.getKeyStroke("pressed UP"), "upPressed");
 	act.put("upPressed", new AbstractAction() {
@@ -104,6 +120,9 @@ public class RoomComponent extends JComponent implements RoomListener{
 	}
 	if (rightPressed) {
 	    room.movePlayer(Direction.RIGHT);
+	}
+	if (enterPressed) {
+	    room.userShootRequest();
 	}
     }
 

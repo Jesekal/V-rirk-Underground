@@ -57,7 +57,6 @@ public class Room
     public void tick() {
 	updateEnemies();
 	updateProjectiles();
-	player.shoot(getWidth()/2,getHeight()/2);
 	notifyListeners();
     }
 
@@ -77,6 +76,10 @@ public class Room
 
     private void addProjectile(final Projectile projectile) {
 	projectiles.add(projectile);
+    }
+
+    public void userShootRequest () {
+	player.shoot(getWidth()/2,getHeight()/2);
     }
 
     private void updateEnemies() {
