@@ -78,13 +78,18 @@ public class Room
 	int currentX = player.getX();
 	int currentY = player.getY();
 	switch (direction) {
-	    case UP: player.setPosition(currentX, currentY - player.getSpeed());
+	    case UP:
+		player.setPosition(currentX, currentY - player.getSpeed());
+		System.out.println("moving " + direction);
 	    break;
 	    case DOWN: player.setPosition(currentX, currentY + player.getSpeed());
+		System.out.println("moving " + direction);
 	    break;
 	    case LEFT: player.setPosition(currentX - player.getSpeed(), currentY);
+		System.out.println("moving " + direction);
 	    break;
 	    case RIGHT: player.setPosition(currentX + player.getSpeed(), currentY);
+		System.out.println("moving " + direction);
 	    break;
 	    default:
 		throw new IllegalArgumentException("Unexpected direction: " + direction);

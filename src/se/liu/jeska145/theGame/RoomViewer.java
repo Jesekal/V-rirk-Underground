@@ -16,7 +16,7 @@ public class RoomViewer {
     }
 
     public void show() {
-	frame = new JFrame("Dungeon Crawl - Room");
+	frame = new JFrame("THE GAME");
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.setLayout(new BorderLayout());
 	frame.setUndecorated(true);	//removes top bar
@@ -30,6 +30,7 @@ public class RoomViewer {
 	    @Override
 	    public void actionPerformed(ActionEvent e) {
 		room.tick();
+		roomComponent.updateMovement();
 	    }
 	};
 

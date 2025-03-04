@@ -6,6 +6,11 @@ import java.awt.event.ActionEvent;
 
 public class RoomComponent extends JComponent implements RoomListener{
     private Room room;
+    //Variables to keep track which button is pressed down
+    private boolean upPressed = false;
+    private boolean downPressed = false;
+    private boolean leftPressed = false;
+    private boolean rightPressed = false;
 
     public RoomComponent(Room room) {
 	this.room = room;
@@ -16,6 +21,67 @@ public class RoomComponent extends JComponent implements RoomListener{
 	InputMap in = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
 	ActionMap act = getActionMap();
 
+	in.put(KeyStroke.getKeyStroke("pressed UP"), "upPressed");
+	act.put("upPressed", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		upPressed = true;
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("released UP"), "upReleased");
+	act.put("upReleased", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		upPressed = false;
+	    }
+	});
+
+	in.put(KeyStroke.getKeyStroke("pressed DOWN"), "downPressed");
+	act.put("downPressed", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		downPressed = true;
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("released DOWN"), "downReleased");
+	act.put("downReleased", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		downPressed = false;
+	    }
+	});
+
+	in.put(KeyStroke.getKeyStroke("pressed LEFT"), "leftPressed");
+	act.put("leftPressed", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		leftPressed = true;
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("released LEFT"), "leftReleased");
+	act.put("leftReleased", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		leftPressed = false;
+	    }
+	});
+
+	in.put(KeyStroke.getKeyStroke("pressed RIGHT"), "rightPressed");
+	act.put("rightPressed", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		rightPressed = true;
+	    }
+	});
+	in.put(KeyStroke.getKeyStroke("released RIGHT"), "rightReleased");
+	act.put("rightReleased", new AbstractAction() {
+	    @Override
+	    public void actionPerformed(ActionEvent e) {
+		rightPressed = false;
+	    }
+	});
+
+	//Exit game with escape
 	in.put(KeyStroke.getKeyStroke("ESCAPE"), "exit");
 	act.put("exit", new AbstractAction() {
 	    @Override
@@ -23,34 +89,22 @@ public class RoomComponent extends JComponent implements RoomListener{
 		System.exit(0);
 	    }
 	});
-	in.put(KeyStroke.getKeyStroke("UP"), "moveUp");
-	act.put("moveUp", new AbstractAction() {
-	    @Override
-	    public void actionPerformed(ActionEvent e) {
-		room.movePlayer(Direction.UP);
-	    }
-	});
-	in.put(KeyStroke.getKeyStroke("DOWN"), "moveDown");
-	act.put("moveDown", new AbstractAction() {
-	    @Override
-	    public void actionPerformed(ActionEvent e) {
-		room.movePlayer(Direction.DOWN);
-	    }
-	});
-	in.put(KeyStroke.getKeyStroke("LEFT"), "moveLeft");
-	act.put("moveLeft", new AbstractAction() {
-	    @Override
-	    public void actionPerformed(ActionEvent e) {
-		room.movePlayer(Direction.LEFT);
-	    }
-	});
-	in.put(KeyStroke.getKeyStroke("RIGHT"), "moveRight");
-	act.put("moveRight", new AbstractAction() {
-	    @Override
-	    public void actionPerformed(ActionEvent e) {
-		room.movePlayer(Direction.RIGHT);
-	    }
-	});
+    }
+
+    //Gets called every tick in Roomviewer
+    public void updateMovement() {
+	if (upPressed) {
+	    room.movePlayer(Direction.UP);
+	}
+	if (downPressed) {
+	    room.movePlayer(Direction.DOWN);
+	}
+	if (leftPressed) {
+	    room.movePlayer(Direction.LEFT);
+	}
+	if (rightPressed) {
+	    room.movePlayer(Direction.RIGHT);
+	}
     }
 
     @Override
@@ -71,7 +125,7 @@ public class RoomComponent extends JComponent implements RoomListener{
 	g.fillRect(0, 0, getWidth(), getHeight());
 	g.setColor(player.getColor());
 	g.fillRect(player.getX(), player.getY(), player.getWidth(), player.getHeight());
-	//enemies
+	//paint all enemies
 	for (Enemy e : room.getEnemies()) {
 	    g.setColor(e.getColor());
 	    g.fillRect(e.getX(), e.getY(), e.getWidth(), e.getHeight());
