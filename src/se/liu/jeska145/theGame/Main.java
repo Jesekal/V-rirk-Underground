@@ -10,7 +10,7 @@ public class Main
 	int roomHeight = screenSize.height;
 	Room room = new Room(roomWidth, roomHeight, Color.BLACK);
 	room.setPlayer(new Player(room.getWidth() - 10, room.getHeight() -10, 10, 10, Color.BLUE));
-	room.addEnemy(new ChasingEnemy(100, 100, 10, 10, Color.YELLOW, 2));
+	room.createEntityAtPosition(EntityType.CHASING_ENEMY, room.getWidth() / 2, room.getHeight() / 2);
 	RoomViewer viewer = new RoomViewer(room);
 	viewer.show();
     }

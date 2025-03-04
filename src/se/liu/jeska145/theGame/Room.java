@@ -13,6 +13,7 @@ public class Room
     private Player player = null;
     private List<RoomListener> listeners;
     private List<Enemy> enemies;
+    private EntityMaker entityMaker;
 
     public Room(final int width, final int height, final Color color) {
 	this.height = height;
@@ -20,6 +21,7 @@ public class Room
 	this.color = color;
 	this.listeners = new ArrayList<>();
 	this.enemies = new ArrayList<>();
+	this.entityMaker = new EntityMaker();
     }
 
     public int getHeight() {
@@ -51,7 +53,14 @@ public class Room
 	notifyListeners();
     }
 
-    public void addEnemy(final Enemy enemy) {
+    public void createEntityAtPosition(final EntityType type, final int x, final int y) {
+	Entity entity = entityMaker.createEntityAtPosition(type, x, y);
+	if (entity instanceof Enemy) {
+	    addEnemy((Enemy) entity);
+	}
+    }
+
+    private void addEnemy(final Enemy enemy) {
 	enemies.add(enemy);
     }
 
