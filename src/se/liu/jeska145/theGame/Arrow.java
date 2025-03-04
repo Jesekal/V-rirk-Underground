@@ -9,8 +9,10 @@ public class Arrow extends Projectile
     }
 
     @Override public void update() {
-	x += (int) ( Math.cos(angle) * speed);
-	y += (int) ( Math.sin(angle) * speed);
+	int newX = getX() + (int) ( Math.cos(angle) * speed);
+	int newY = getY() + (int) ( Math.sin(angle) * speed);
+
+	setPosition(newX, newY);
     }
 
     @Override public void borderCollision() {
