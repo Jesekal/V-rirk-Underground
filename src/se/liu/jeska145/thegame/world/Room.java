@@ -125,6 +125,9 @@ public class Room
 		    }
 		}
 	    }
+	    else if (entityCollision(projectile, player)) {
+		projectile.entityCollision(player);
+	    }
 	    if (!projectile.isActive()) {
 		it.remove();
 	    }
