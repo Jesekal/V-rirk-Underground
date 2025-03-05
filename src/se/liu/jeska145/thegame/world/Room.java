@@ -32,7 +32,7 @@ public class Room
 	this.listeners = new ArrayList<>();
 	this.enemies = new ArrayList<>();
 	this.projectiles = new ArrayList<>();
-	this.entityMaker = new EntityMaker();
+	this.entityMaker = new EntityMaker(this);		//certain entities needs a reference to the room they are in
     }
 
     public int getHeight() {

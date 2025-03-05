@@ -1,10 +1,12 @@
 package se.liu.jeska145.thegame.factory;
 
+import se.liu.jeska145.thegame.entities.FiringEnemy;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.entities.Arrow;
 import se.liu.jeska145.thegame.entities.ChasingEnemy;
 import se.liu.jeska145.thegame.entities.Enemy;
 import se.liu.jeska145.thegame.entities.Projectile;
+import se.liu.jeska145.thegame.world.Room;
 
 import java.awt.*;
 /**
@@ -16,12 +18,14 @@ import java.awt.*;
  */
 public class EntityMaker
 {
-
+    private Room room  = null;
     /**
      * Create new instance of {@code EntityMaker}
+     *
+     * @param room a reference to the room the entitymaker belongs to
      */
-    public EntityMaker() {
-
+    public EntityMaker(final Room room) {
+	this.room = room;
     }
 
     /**
@@ -38,6 +42,9 @@ public class EntityMaker
 	switch (type) {
 	    case CHASING_ENEMY:
 		e = new ChasingEnemy(x, y, 10, 10, Color.YELLOW, 2);
+		break;
+	    case FIRING_ENEMY:
+		e = new FiringEnemy(x, y, 15, 15, Color.GREEN, 2, room);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid enemy");
@@ -59,8 +66,11 @@ public class EntityMaker
 	int size = 4;
 	int offset = size/2;
 	switch (type) {
-	    case ARROW:
-		p = new Arrow(x - offset, y - offset, size, size, Color.CYAN, 10, angle, true);
+	    case FRIENDLY_ARROW:
+		p = new Arrow(x - offset, y - offset, size, size, Color.CYAN, 10, angle, true, 5);
+		break;
+	    case EVIL_ARROW:
+		p = new Arrow(x- offset, y- offset, size, size, Color.RED, 10, angle, false, 5);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid projectile");

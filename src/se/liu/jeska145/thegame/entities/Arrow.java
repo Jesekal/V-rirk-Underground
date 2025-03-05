@@ -4,8 +4,11 @@ import java.awt.*;
 
 public class Arrow extends Projectile
 {
-    public Arrow(final int x, final int y, final int width, final int height, final Color color, final int speed, final float angle, final boolean friendly) {
+    private int damage = 0;
+    public Arrow(final int x, final int y, final int width, final int height, final Color color, final int speed, final float angle,
+		 final boolean friendly, final int damage) {
 	super(x, y, width, height, color, angle, speed, friendly);
+	this.damage = damage;
     }
 
     @Override public void update() {
@@ -20,10 +23,19 @@ public class Arrow extends Projectile
     }
 
     @Override public void entityCollision(final Entity other) {
-	if (other instanceof Enemy) {
-	    ((Enemy) other).setDead(true);
-	    this.active = false;
+	if(isFriendly()) {
+	    if (other instanceof Enemy) {
+		((Enemy) other).setDead(true);
+		this.active = false;
+	    }
 	}
+	else {
+	    if (other instanceof Player) {
+		((Player) other).changeHp(-damage);
+		this.active = false;
+	    }
+	}
+
     }
 
 }

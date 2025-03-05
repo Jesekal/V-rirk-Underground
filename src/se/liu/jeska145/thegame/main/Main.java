@@ -18,6 +18,7 @@ public class Main
 	room.setPlayer(new Player(room.getWidth() - 10, room.getHeight() - 10, 10, 10, Color.BLUE));
 	room.getPlayer().setRoom(room);
 	room.createEnemyAtPosition(EntityType.CHASING_ENEMY, room.getWidth() / 2, room.getHeight() / 2);
+	room.createEnemyAtPosition(EntityType.FIRING_ENEMY, room.getWidth() / 3, room.getHeight() / 2);
 	RoomViewer viewer = new RoomViewer(room);
 	viewer.show();
     }

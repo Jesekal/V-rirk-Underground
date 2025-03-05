@@ -57,7 +57,7 @@ public class Player extends Entity implements AngleGetter
 	float targetAngle = getAngle(targetX, targetY);
 	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
 	int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
-	this.room.createProjectileAtPosition(EntityType.ARROW, xPos, yPos, targetAngle);
+	this.room.createProjectileAtPosition(EntityType.FRIENDLY_ARROW, xPos, yPos, targetAngle);
     }
 
     /**
