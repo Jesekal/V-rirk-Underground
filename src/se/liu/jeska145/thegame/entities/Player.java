@@ -1,4 +1,8 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.entities;
+
+import se.liu.jeska145.thegame.util.AngleGetter;
+import se.liu.jeska145.thegame.util.EntityType;
+import se.liu.jeska145.thegame.world.Room;
 
 import java.awt.*;
 

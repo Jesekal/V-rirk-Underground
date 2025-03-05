@@ -1,4 +1,6 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.ui;
+import se.liu.jeska145.thegame.world.Room;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;

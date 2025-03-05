@@ -1,4 +1,4 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.util;
 
 public class Position {
     private int x;

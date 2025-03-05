@@ -1,4 +1,10 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.factory;
+
+import se.liu.jeska145.thegame.util.EntityType;
+import se.liu.jeska145.thegame.entities.Arrow;
+import se.liu.jeska145.thegame.entities.ChasingEnemy;
+import se.liu.jeska145.thegame.entities.Enemy;
+import se.liu.jeska145.thegame.entities.Projectile;
 
 import java.awt.*;
 

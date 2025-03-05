@@ -1,4 +1,4 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.util;
 
 public enum EntityType
 {

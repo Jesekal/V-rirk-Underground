@@ -1,4 +1,6 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.entities;
+
+import se.liu.jeska145.thegame.util.AngleGetter;
 
 import java.awt.*;
 

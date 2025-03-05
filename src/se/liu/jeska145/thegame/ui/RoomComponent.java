@@ -1,10 +1,18 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.ui;
+
+import se.liu.jeska145.thegame.entities.Enemy;
+import se.liu.jeska145.thegame.entities.Player;
+import se.liu.jeska145.thegame.entities.Projectile;
+import se.liu.jeska145.thegame.util.Direction;
+import se.liu.jeska145.thegame.world.Room;
+import se.liu.jeska145.thegame.world.RoomListener;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
-public class RoomComponent extends JComponent implements RoomListener{
+public class RoomComponent extends JComponent implements RoomListener
+{
     private Room room;
     //Variables to keep track which button is pressed down
     private boolean upPressed = false;

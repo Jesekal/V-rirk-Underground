@@ -1,4 +1,13 @@
-package se.liu.jeska145.theGame;
+package se.liu.jeska145.thegame.world;
+
+import se.liu.jeska145.thegame.entities.Enemy;
+import se.liu.jeska145.thegame.entities.Entity;
+import se.liu.jeska145.thegame.entities.Player;
+import se.liu.jeska145.thegame.entities.Projectile;
+import se.liu.jeska145.thegame.factory.EntityMaker;
+import se.liu.jeska145.thegame.util.Direction;
+import se.liu.jeska145.thegame.util.EntityType;
+import se.liu.jeska145.thegame.util.Position;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -79,6 +88,7 @@ public class Room
     }
 
     public void userShootRequest () {
+	//Shoots at closest target as long as there is a target
 	Position closest = getClosestEnemy();
 	if (closest != null) {
 	    int targetX = closest.getX();
