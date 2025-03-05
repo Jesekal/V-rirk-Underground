@@ -6,12 +6,25 @@ import se.liu.jeska145.thegame.world.Room;
 
 import java.awt.*;
 
+/**
+ * The player is the block that the user is controlling.
+ * It can shoot, take damage and travel in and between rooms.
+ */
 public class Player extends Entity implements AngleGetter
 {
     private int speed = 5;
     private int hp = 100;
-    private Room room;
+    private Room room = null;
 
+    /***
+     * Create new player at specific location
+     *
+     * @param x The x-cord for the player
+     * @param y The y-cord for the player
+     * @param width The width of the player
+     * @param height The height of the player
+     * @param color The color of the player
+     */
     public Player(final int x, final int y, final int width, final int height, final Color color) {
 	super(x, y, width, height, color);
     }
@@ -33,6 +46,13 @@ public class Player extends Entity implements AngleGetter
 	this.room = room;
     }
 
+    /**
+     * Asks the current room to create a projectile at the players position
+     * aimed at a specific target
+     *
+     * @param targetX Is where the target of the shot is located at in x-axis
+     * @param targetY Is where the target of the shot is located at in y-axis
+     */
     public void shoot(final int targetX, final int targetY) {
 	float targetAngle = getAngle(targetX, targetY);
 	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
@@ -40,6 +60,12 @@ public class Player extends Entity implements AngleGetter
 	this.room.createProjectileAtPosition(EntityType.ARROW, xPos, yPos, targetAngle);
     }
 
+    /**
+     * Change the hitpoint of the player. (player max hp is typically 100)
+     * Values below 0 damage the player while values above 0 heal
+     *
+     * @param changeAmount How much the hp should change
+     */
     public void changeHp(final int changeAmount) {
 	hp += changeAmount;
     }
