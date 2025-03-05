@@ -4,15 +4,27 @@ import se.liu.jeska145.thegame.util.Position;
 
 import java.awt.*;
 
+/**
+ * Represents an abstract entity that exists in the room.
+ * All objects that are stored in a room are of type Entity.
+ */
 public abstract class Entity
 {
-    //All objects that are stored in room are of type entity
     protected Position position;
     protected int width;
     protected int height;
     protected Color color;
 
-    public Entity(int x, int y, int width, int height, Color color) {
+    /**
+     * Constructs a new Entity at specified position, with size and color.
+     *
+     * @param x      the x-coordinate of the entity
+     * @param y      the y-coordinate of the entity
+     * @param width  the width of the entity
+     * @param height the height of the entity
+     * @param color  the color of the entity
+     */
+    protected Entity(int x, int y, int width, int height, Color color) {
 	this.position = new Position(x, y);
 	this.width = width;
 	this.height = height;
@@ -37,7 +49,6 @@ public abstract class Entity
 	return color;
     }
 
-    //Used for moving objects
     public void setPosition(int x, int y) {
 	this.position = new Position(x, y);
     }
