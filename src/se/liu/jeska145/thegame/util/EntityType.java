@@ -2,6 +2,8 @@ package se.liu.jeska145.thegame.util;
 
 /**
  * Represents different types of entities in the game.
+ *
+ * @author jeska145
  */
 public enum EntityType
 {

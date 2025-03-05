@@ -21,13 +21,22 @@ public abstract class Enemy extends Entity
 	this.dead = false;
     }
 
-
+    /**
+     * The function that gets called every tick for each instance of each type of enemy
+     *
+     * @param playerX the position of the target (the player) in x-axis
+     * @param playerY the position of the target (the player) in y-axis
+     */
     public abstract void update(int playerX, int playerY);
 
     public int getDamage() {
 	return damage;
     }
 
+    /**
+     * Sets the the amount of damage the enemy is which each attack.
+     * @param damage damage per hit.
+     */
     public void setDamage(final int damage) {
 	this.damage = damage;
     }

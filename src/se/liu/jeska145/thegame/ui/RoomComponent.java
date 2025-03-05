@@ -10,6 +10,13 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 
+/**
+ * Roomcomponent is the part that is shown on the screen. It includes a room to show.
+ * It also handles user input.
+ *
+ * @author jeska145
+ * @version 1.0
+ */
 public class RoomComponent extends JComponent
 {
     private Room room;
@@ -20,6 +27,10 @@ public class RoomComponent extends JComponent
     private boolean rightPressed = false;
     private boolean enterPressed = false;
 
+    /**
+     * Creates an instance of roomcomponent that includes a room and listens for keypresses
+     * @param room the room that is contained in roomcomponent
+     */
     public RoomComponent(Room room) {
 	this.room = room;
 	setupKeyBindings();
@@ -114,7 +125,9 @@ public class RoomComponent extends JComponent
 	});
     }
 
-    //Gets called every tick in Roomviewer
+    /**
+     * Gets called every tick to move the player and fire arrows depending on user input
+     */
     public void updateMovement() {
 	if (upPressed) {
 	    room.movePlayer(Direction.UP);
@@ -138,6 +151,11 @@ public class RoomComponent extends JComponent
 	return Toolkit.getDefaultToolkit().getScreenSize();		//screensize
     }
 
+    /**
+     * Used when creating rooms to know what size to make them
+     *
+     * @return size of screen
+     */
     public static Dimension getScreenSize() {
 	return Toolkit.getDefaultToolkit().getScreenSize();
     }

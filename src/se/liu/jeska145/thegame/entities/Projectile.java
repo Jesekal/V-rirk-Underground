@@ -2,6 +2,12 @@ package se.liu.jeska145.thegame.entities;
 
 import java.awt.*;
 
+/**
+ * Projectile is an abstract class that includes all types of projectiles that are fired by entities in the game.
+ *
+ * @author jeska145
+ * @version 1.0
+ */
 public abstract class Projectile extends Entity
 {
     protected float angle = 0;
@@ -33,7 +39,15 @@ public abstract class Projectile extends Entity
 	return active;
     }
 
+    /**
+     * Logic for when the projectile collides with a wall
+     */
     public abstract void borderCollision();
 
+    /**
+     * Logic for when the projectile collides with another entity.
+     *
+     * @param other The thing that the projectile collided with
+     */
     public abstract void entityCollision(Entity other);
 }

@@ -14,6 +14,12 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+/**
+ * A room contains all entities that belong to that room.
+ * The room handles all entities, including movement, actions and collisions.
+ *
+ * @author jeska145
+ */
 public class Room
 {
     private int height;
@@ -24,6 +30,12 @@ public class Room
     private List<Projectile> projectiles;
     private EntityMaker entityMaker;
 
+    /**
+     * Creates an instace of a room
+     * @param width the width of the room in pixels (usually screenwidth)
+     * @param height the height of the room in pixels (usually screenheight)
+     * @param color the backgroundcolor of the room
+     */
     public Room(final int width, final int height, final Color color) {
 	this.height = height;
 	this.width = width;
@@ -84,8 +96,10 @@ public class Room
 	projectiles.add(projectile);
     }
 
+    /**
+     * Make the player shoot at closest target as long as a valid target exists
+     */
     public void userShootRequest () {
-	//Shoots at closest target as long as there is a target
 	Position closest = getClosestEnemy();
 	if (closest != null) {
 	    int targetX = closest.getX();
@@ -134,6 +148,10 @@ public class Room
 	}
     }
 
+    /**
+     * Used to move the player in wanted direction as long as it does not result in the player moving out of bounds
+     * @param direction the direction the player should move in
+     */
     public void movePlayer(Direction direction) {
 	if (direction == null) {
 	    throw new IllegalArgumentException("Direction cannot be null");

@@ -1,5 +1,10 @@
 package se.liu.jeska145.thegame.util;
 
+/**
+ * Helpclass that represent the position as an x and a y value.
+ *
+ * @author jeska145
+ */
 public class Position {
     private int x;
     private int y;
