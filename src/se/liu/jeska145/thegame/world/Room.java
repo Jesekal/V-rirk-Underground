@@ -20,7 +20,6 @@ public class Room
     private int width;
     private Color color;
     private Player player = null;
-    private List<RoomListener> listeners;
     private List<Enemy> enemies;
     private List<Projectile> projectiles;
     private EntityMaker entityMaker;
@@ -29,7 +28,6 @@ public class Room
 	this.height = height;
 	this.width = width;
 	this.color = color;
-	this.listeners = new ArrayList<>();
 	this.enemies = new ArrayList<>();
 	this.projectiles = new ArrayList<>();
 	this.entityMaker = new EntityMaker(this);		//certain entities needs a reference to the room they are in
@@ -66,7 +64,6 @@ public class Room
     public void tick() {
 	updateEnemies();
 	updateProjectiles();
-	notifyListeners();
     }
 
     public void createEnemyAtPosition(final EntityType type, final int x, final int y) {
@@ -157,18 +154,8 @@ public class Room
 	    //Move back if went outside
 	    player.setPosition(currentX, currentY);
 	}
-	notifyListeners();
     }
 
-    public void addRoomListener(RoomListener rl) {
-	listeners.add(rl);
-    }
-
-    private void notifyListeners() {
-	for (RoomListener listener : listeners) {
-	    listener.roomChanged();
-	}
-    }
 
     private Position getClosestEnemy() {
 	//Returns the position of the enemy closest to the player

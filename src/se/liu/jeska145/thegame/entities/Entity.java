@@ -7,6 +7,8 @@ import java.awt.*;
 /**
  * Represents an abstract entity that exists in the room.
  * All objects that are stored in a room are of type Entity.
+ *
+ * @author jeska145
  */
 public abstract class Entity
 {

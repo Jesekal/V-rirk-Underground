@@ -14,7 +14,7 @@ public class RoomViewer {
     public RoomViewer(final Room room) {
 	this.room = room;
 	roomComponent = new RoomComponent(room);
-	room.addRoomListener(roomComponent);
+	//room.addRoomListener(roomComponent);
     }
 
     public void show() {
@@ -33,6 +33,7 @@ public class RoomViewer {
 	    public void actionPerformed(ActionEvent e) {
 		room.tick();
 		roomComponent.updateMovement();
+		roomComponent.repaint();
 	    }
 	};
 

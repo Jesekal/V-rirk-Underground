@@ -2,15 +2,38 @@ package se.liu.jeska145.thegame.entities;
 
 import java.awt.*;
 
+/**
+ * Arrow is the most common projectile. It travels through the air and damages its targets on contact.
+ *
+ * @author jeska145
+ * @version 1.0
+ */
 public class Arrow extends Projectile
 {
     private int damage = 0;
+
+    /**
+     * Creates an instace of arrow
+     *
+     * @param x	x-coordinate for arrow
+     * @param y y-cordinate for arrow
+     * @param width width of the arrow in pixels
+     * @param height heigth of arrow in pixels
+     * @param color color of the arrow
+     * @param speed speed in pixels/tick
+     * @param angle travel angle of the arrow
+     * @param friendly tells if the arrow belongs to the player or enemy
+     * @param damage damage the arrow deals to the target it hits
+     */
     public Arrow(final int x, final int y, final int width, final int height, final Color color, final int speed, final float angle,
 		 final boolean friendly, final int damage) {
 	super(x, y, width, height, color, angle, speed, friendly);
 	this.damage = damage;
     }
 
+    /**
+     * Should be called each tick. Makes arrow travel in direction of its angle
+     */
     @Override public void update() {
 	int newX = getX() + (int) ( Math.cos(angle) * speed);
 	int newY = getY() + (int) ( Math.sin(angle) * speed);
@@ -18,10 +41,17 @@ public class Arrow extends Projectile
 	setPosition(newX, newY);
     }
 
+    /**
+     * handles collisions between self and border of room
+     */
     @Override public void borderCollision() {
 	this.active = false;
     }
 
+    /**
+     * handles collision between self and other entities
+     * @param other the entity that the arrow collided with
+     */
     @Override public void entityCollision(final Entity other) {
 	if(isFriendly()) {
 	    if (other instanceof Enemy) {

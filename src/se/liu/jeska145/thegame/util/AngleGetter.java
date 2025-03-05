@@ -1,5 +1,8 @@
 package se.liu.jeska145.thegame.util;
 
+/**
+ *
+ */
 public interface AngleGetter
 {
     int getX();
