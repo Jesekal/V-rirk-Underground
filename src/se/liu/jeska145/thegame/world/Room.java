@@ -76,6 +76,7 @@ public class Room
     public void tick() {
 	updateEnemies();
 	updateProjectiles();
+	player.update();
     }
 
     public void createEnemyAtPosition(final EntityType type, final int x, final int y) {

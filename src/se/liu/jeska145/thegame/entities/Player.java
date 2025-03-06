@@ -15,6 +15,8 @@ public class Player extends Entity implements AngleGetter
     private int speed = 5;
     private int hp = 100;
     private Room room = null;
+    private int fireCooldown = 0;
+    private int maxFireCooldown = 20;
 
     /***
      * Create new player at specific location
@@ -46,6 +48,10 @@ public class Player extends Entity implements AngleGetter
 	this.room = room;
     }
 
+    public void update() {
+	this.fireCooldown--;
+    }
+
     /**
      * Asks the current room to create a projectile at the players position
      * aimed at a specific target
@@ -54,10 +60,13 @@ public class Player extends Entity implements AngleGetter
      * @param targetY Is where the target of the shot is located at in y-axis
      */
     public void shoot(final int targetX, final int targetY) {
-	float targetAngle = getAngle(targetX, targetY);
-	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
-	int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
-	this.room.createProjectileAtPosition(EntityType.FRIENDLY_ARROW, xPos, yPos, targetAngle);
+	if (fireCooldown <= 0) {
+	    float targetAngle = getAngle(targetX, targetY);
+	    int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
+	    int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
+	    this.room.createProjectileAtPosition(EntityType.FRIENDLY_ARROW, xPos, yPos, targetAngle);
+	    fireCooldown = maxFireCooldown;
+	}
     }
 
     /**

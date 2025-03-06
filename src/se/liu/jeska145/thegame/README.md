@@ -18,8 +18,8 @@ Katalogstruktur:
 │-- README.md        # Dokumentation
 
 TODO:
-- Dokumentation
-- Fiende med distansattack
+- Dokumentation 
+- Fiende med distansattack (klar)
 - Powerups
 - Rum-skapar algorithm
 - Röra sig mellan rum

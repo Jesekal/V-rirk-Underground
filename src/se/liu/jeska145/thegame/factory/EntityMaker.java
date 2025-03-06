@@ -1,6 +1,7 @@
 package se.liu.jeska145.thegame.factory;
 
 import se.liu.jeska145.thegame.entities.FiringEnemy;
+import se.liu.jeska145.thegame.entities.Powerup;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.entities.Arrow;
 import se.liu.jeska145.thegame.entities.ChasingEnemy;
@@ -44,7 +45,7 @@ public class EntityMaker
 		e = new ChasingEnemy(x, y, 10, 10, Color.YELLOW, 2);
 		break;
 	    case FIRING_ENEMY:
-		e = new FiringEnemy(x, y, 15, 15, Color.GREEN, 2, room);
+		e = new FiringEnemy(x, y, 15, 15, Color.ORANGE, 2, room);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid enemy");
@@ -77,6 +78,20 @@ public class EntityMaker
 	}
 	return p;
     }
+
+//    public Powerup createPowerupAtPosition(final EntityType type, final int x, final int y) throws IllegalArgumentException {
+////	Powerup p = null;
+////	int size = 4;
+////	int offset = size/2;
+////	switch (type) {
+////	    case FRIENDLY_ARROW:
+////
+////	    default:
+////		throw new IllegalArgumentException(type + " is not a valid projectile");
+////	}
+////	return p;
+//    }
+
 
 
 }
