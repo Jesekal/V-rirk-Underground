@@ -7,5 +7,5 @@ package se.liu.jeska145.thegame.util;
  */
 public enum EntityType
 {
-    CHASING_ENEMY, FIRING_ENEMY, FRIENDLY_ARROW, EVIL_ARROW;
+    CHASING_ENEMY, FIRING_ENEMY, FRIENDLY_ARROW, EVIL_ARROW, ATTACKSPEED_POWERUP;
 }

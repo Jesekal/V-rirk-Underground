@@ -3,6 +3,7 @@ package se.liu.jeska145.thegame.world;
 import se.liu.jeska145.thegame.entities.Enemy;
 import se.liu.jeska145.thegame.entities.Entity;
 import se.liu.jeska145.thegame.entities.Player;
+import se.liu.jeska145.thegame.entities.Powerup;
 import se.liu.jeska145.thegame.entities.Projectile;
 import se.liu.jeska145.thegame.factory.EntityMaker;
 import se.liu.jeska145.thegame.util.Direction;
@@ -28,6 +29,7 @@ public class Room
     private Player player = null;
     private List<Enemy> enemies;
     private List<Projectile> projectiles;
+    private List<Powerup> powerups;
     private EntityMaker entityMaker;
 
     /**
@@ -42,6 +44,7 @@ public class Room
 	this.color = color;
 	this.enemies = new ArrayList<>();
 	this.projectiles = new ArrayList<>();
+	this.powerups = new ArrayList<>();
 	this.entityMaker = new EntityMaker(this);		//certain entities needs a reference to the room they are in
     }
 
@@ -69,6 +72,10 @@ public class Room
 	return projectiles;
     }
 
+    public List<Powerup> getPowerups() {
+	return powerups;
+    }
+
     public void setPlayer(final Player player) {
 	this.player = player;
     }
@@ -76,6 +83,7 @@ public class Room
     public void tick() {
 	updateEnemies();
 	updateProjectiles();
+	updatePowerups();
 	player.update();
     }
 
@@ -89,6 +97,11 @@ public class Room
 	addProjectile(projectile);
     }
 
+    public void createPowerupAtPosition(final EntityType type, final int x, final int y) {
+	Powerup powerup = entityMaker.createPowerupAtPosition(type, x, y);
+	addPowerup(powerup);
+    }
+
     private void addEnemy(final Enemy enemy) {
 	enemies.add(enemy);
     }
@@ -97,6 +110,9 @@ public class Room
 	projectiles.add(projectile);
     }
 
+    private void addPowerup(final Powerup powerup) {
+	powerups.add(powerup);
+    }
     /**
      * Make the player shoot at closest target as long as a valid target exists
      */
@@ -120,6 +136,20 @@ public class Room
 		System.out.println(player.getHp());
 	    }
 	    if (enemy.isDead()) {
+		it.remove();
+	    }
+	}
+    }
+
+    private void updatePowerups() {
+	Iterator<Powerup> it = powerups.iterator();
+	while (it.hasNext()) {
+	    Powerup powerup = it.next();
+	    if (entityCollision(player, powerup)) {
+		player.pickUpPowerup(powerup);
+		powerup.setActive(false);
+	    }
+	    if (!powerup.isActive()) {
 		it.remove();
 	    }
 	}
@@ -176,6 +206,7 @@ public class Room
 	    //Move back if went outside
 	    player.setPosition(currentX, currentY);
 	}
+
     }
 
 

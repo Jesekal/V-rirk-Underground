@@ -16,7 +16,7 @@ public class Player extends Entity implements AngleGetter
     private int hp = 100;
     private Room room = null;
     private int fireCooldown = 0;
-    private int maxFireCooldown = 20;
+    private int maxFireCooldown = 128;
 
     /***
      * Create new player at specific location
@@ -52,6 +52,13 @@ public class Player extends Entity implements AngleGetter
 	this.fireCooldown--;
     }
 
+    public void pickUpPowerup(Powerup powerup) {
+	EntityType type = powerup.getType();
+	switch (type) {
+	    case ATTACKSPEED_POWERUP:
+		this.maxFireCooldown /= 2;
+	}
+    }
     /**
      * Asks the current room to create a projectile at the players position
      * aimed at a specific target

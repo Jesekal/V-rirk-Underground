@@ -2,6 +2,7 @@ package se.liu.jeska145.thegame.ui;
 
 import se.liu.jeska145.thegame.entities.Enemy;
 import se.liu.jeska145.thegame.entities.Player;
+import se.liu.jeska145.thegame.entities.Powerup;
 import se.liu.jeska145.thegame.entities.Projectile;
 import se.liu.jeska145.thegame.util.Direction;
 import se.liu.jeska145.thegame.world.Room;
@@ -176,6 +177,10 @@ public class RoomComponent extends JComponent
 	}
 	for (Projectile p : room.getProjectiles())
 	{
+	    g.setColor(p.getColor());
+	    g.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
+	}
+	for (Powerup p : room.getPowerups()) {
 	    g.setColor(p.getColor());
 	    g.fillRect(p.getX(), p.getY(), p.getWidth(), p.getHeight());
 	}

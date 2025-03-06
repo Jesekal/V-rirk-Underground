@@ -7,6 +7,7 @@ import java.awt.*;
 public class Powerup extends Entity
 {
     private EntityType type;
+    private boolean active;
 
     /**
      * hejsan alla
@@ -20,7 +21,18 @@ public class Powerup extends Entity
     public Powerup(final int x, final int y, final int width, final int height, final Color color, final EntityType type) {
 	super(x, y, width, height, color);
 	this.type = type;
+	this.active = true;
     }
 
+    public EntityType getType() {
+	return type;
+    }
 
+    public boolean isActive() {
+	return active;
+    }
+
+    public void setActive(final boolean active) {
+	this.active = active;
+    }
 }

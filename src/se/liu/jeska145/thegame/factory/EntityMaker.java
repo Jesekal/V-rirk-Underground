@@ -79,18 +79,19 @@ public class EntityMaker
 	return p;
     }
 
-//    public Powerup createPowerupAtPosition(final EntityType type, final int x, final int y) throws IllegalArgumentException {
-////	Powerup p = null;
-////	int size = 4;
-////	int offset = size/2;
-////	switch (type) {
-////	    case FRIENDLY_ARROW:
-////
-////	    default:
-////		throw new IllegalArgumentException(type + " is not a valid projectile");
-////	}
-////	return p;
-//    }
+    public Powerup createPowerupAtPosition(final EntityType type, final int x, final int y) throws IllegalArgumentException {
+	Color color = null;
+	int size = 8;
+	switch (type) {
+	    case ATTACKSPEED_POWERUP:
+		color = Color.GREEN;
+		break;
+	    default:
+		throw new IllegalArgumentException(type + " is not a valid projectile");
+	}
+	Powerup p = new Powerup(x, y, size, size, color, type);
+	return p;
+    }
 
 
 
