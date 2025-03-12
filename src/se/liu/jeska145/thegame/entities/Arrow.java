@@ -11,6 +11,7 @@ import java.awt.*;
 public class Arrow extends Projectile
 {
     private int damage = 0;
+    private int pierce = 0;
 
     /**
      * Creates an instace of arrow
@@ -26,9 +27,10 @@ public class Arrow extends Projectile
      * @param damage damage the arrow deals to the target it hits
      */
     public Arrow(final int x, final int y, final int width, final int height, final Color color, final int speed, final float angle,
-		 final boolean friendly, final int damage) {
+		 final boolean friendly, final int damage, final int pierce) {
 	super(x, y, width, height, color, angle, speed, friendly);
 	this.damage = damage;
+	this.pierce = pierce;
     }
 
     /**
@@ -54,17 +56,20 @@ public class Arrow extends Projectile
      */
     @Override public void entityCollision(final Entity other) {
 	if(isFriendly()) {
+	    //Friendly arrow should only collide with enemies
 	    if (other instanceof Enemy) {
 		((Enemy) other).setDead(true);
-		this.active = false;
+		this.pierce--;
+		if (this.pierce <= 0) {
+		    this.active = false;
+		}
 	    }
 	}
-	else {
-	    if (other instanceof Player) {
-		((Player) other).changeHp(-damage);
-		this.active = false;
-	    }
+	else if (other instanceof Player) {
+	    ((Player) other).changeHp(-damage);
+	    this.active = false;
 	}
+	//All other entities, do not collide
 
     }
 

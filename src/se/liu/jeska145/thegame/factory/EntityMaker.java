@@ -7,6 +7,7 @@ import se.liu.jeska145.thegame.entities.Arrow;
 import se.liu.jeska145.thegame.entities.ChasingEnemy;
 import se.liu.jeska145.thegame.entities.Enemy;
 import se.liu.jeska145.thegame.entities.Projectile;
+import se.liu.jeska145.thegame.util.ProjectileProperties;
 import se.liu.jeska145.thegame.world.Room;
 
 import java.awt.*;
@@ -68,10 +69,12 @@ public class EntityMaker
 	int offset = size/2;
 	switch (type) {
 	    case FRIENDLY_ARROW:
-		p = new Arrow(x - offset, y - offset, size, size, Color.CYAN, 10, angle, true, 5);
+		ProjectileProperties properties = this.room.getProjectileProperties();
+		int pierce = properties.getPierce();
+		p = new Arrow(x - offset, y - offset, size, size, Color.CYAN, 10, angle, true, 5, pierce);
 		break;
 	    case EVIL_ARROW:
-		p = new Arrow(x- offset, y- offset, size, size, Color.RED, 10, angle, false, 5);
+		p = new Arrow(x- offset, y- offset, size, size, Color.RED, 10, angle, false, 5, 1);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid projectile");
@@ -85,6 +88,9 @@ public class EntityMaker
 	switch (type) {
 	    case ATTACKSPEED_POWERUP:
 		color = Color.GREEN;
+		break;
+	    case PIERCING_POWERUP:
+		color = new Color(100, 255, 255);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid projectile");

@@ -9,6 +9,7 @@ import se.liu.jeska145.thegame.factory.EntityMaker;
 import se.liu.jeska145.thegame.util.Direction;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.util.Position;
+import se.liu.jeska145.thegame.util.ProjectileProperties;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -74,6 +75,10 @@ public class Room
 
     public List<Powerup> getPowerups() {
 	return powerups;
+    }
+
+    public ProjectileProperties getProjectileProperties() {
+	return getPlayer().getArrowProperties();
     }
 
     public void setPlayer(final Player player) {

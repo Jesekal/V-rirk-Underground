@@ -2,6 +2,7 @@ package se.liu.jeska145.thegame.entities;
 
 import se.liu.jeska145.thegame.util.AngleGetter;
 import se.liu.jeska145.thegame.util.EntityType;
+import se.liu.jeska145.thegame.util.ProjectileProperties;
 import se.liu.jeska145.thegame.world.Room;
 
 import java.awt.*;
@@ -17,6 +18,7 @@ public class Player extends Entity implements AngleGetter
     private Room room = null;
     private int fireCooldown = 0;
     private int maxFireCooldown = 128;
+    private ProjectileProperties arrowProperties = null;
 
     /***
      * Create new player at specific location
@@ -29,8 +31,16 @@ public class Player extends Entity implements AngleGetter
      */
     public Player(final int x, final int y, final int width, final int height, final Color color) {
 	super(x, y, width, height, color);
+	this.arrowProperties = new ProjectileProperties(1);
     }
 
+    public ProjectileProperties getArrowProperties() {
+	return arrowProperties;
+    }
+
+    public void setArrowProperties(final ProjectileProperties arrowProperties) {
+	this.arrowProperties = arrowProperties;
+    }
 
     public int getSpeed() {
 	return speed;
@@ -54,9 +64,16 @@ public class Player extends Entity implements AngleGetter
 
     public void pickUpPowerup(Powerup powerup) {
 	EntityType type = powerup.getType();
+	ProjectileProperties currentProperties = this.getArrowProperties();
 	switch (type) {
 	    case ATTACKSPEED_POWERUP:
 		this.maxFireCooldown /= 2;
+		break;
+	    case PIERCING_POWERUP:
+		int newPierce = currentProperties.getPierce() + 1;
+		currentProperties.setPierce(newPierce);
+		setArrowProperties(currentProperties);
+		break;
 	}
     }
     /**
