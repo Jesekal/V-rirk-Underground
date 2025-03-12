@@ -15,6 +15,7 @@ public class Player extends Entity implements AngleGetter
 {
     private int speed = 5;
     private int hp = 100;
+    private int maxHp = 100;
     private Room room = null;
     private int fireCooldown = 0;
     private int maxFireCooldown = 128;
@@ -36,6 +37,14 @@ public class Player extends Entity implements AngleGetter
 
     public ProjectileProperties getArrowProperties() {
 	return arrowProperties;
+    }
+
+    public int getMaxHp() {
+	return maxHp;
+    }
+
+    public void setMaxHp(final int maxHp) {
+	this.maxHp = maxHp;
     }
 
     public void setArrowProperties(final ProjectileProperties arrowProperties) {
@@ -79,6 +88,10 @@ public class Player extends Entity implements AngleGetter
 		currentProperties.setBounces(newBounce);
 		setArrowProperties(currentProperties);
 		break;
+	    case HP_POWERUP:
+		setMaxHp(getMaxHp() + 50);
+		setHp(getMaxHp());
+		break;
 	}
     }
     /**
@@ -106,5 +119,8 @@ public class Player extends Entity implements AngleGetter
      */
     public void changeHp(final int changeAmount) {
 	hp += changeAmount;
+	if (hp <= 0) {
+	    System.out.println("Död, gameover");
+	}
     }
 }

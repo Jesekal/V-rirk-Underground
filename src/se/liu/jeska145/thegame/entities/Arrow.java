@@ -51,7 +51,6 @@ public class Arrow extends Projectile
      * handles collisions between self and border of room
      */
     @Override public void borderCollision(Direction direction) {
-	System.out.println("direction = " + direction + ", bouncec: " + this.bounces);
 	this.bounces--;
 	if (bounces < 0) {
 	    this.active = false;

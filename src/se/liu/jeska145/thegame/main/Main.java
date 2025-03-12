@@ -27,6 +27,7 @@ public class Main
 	for (int i = 0; i < 5; i++) {
 	    room.createPowerupAtPosition(EntityType.BOUNCER_POWERUP, i * room.getWidth() / 5, room.getHeight() - 80);
 	}
+	room.createPowerupAtPosition(EntityType.HP_POWERUP, 100, 600);
 	RoomViewer viewer = new RoomViewer(room);
 	viewer.show();
     }

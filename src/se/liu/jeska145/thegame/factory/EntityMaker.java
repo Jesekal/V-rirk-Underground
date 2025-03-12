@@ -96,6 +96,9 @@ public class EntityMaker
 	    case BOUNCER_POWERUP:
 		color = Color.BLUE;
 		break;
+	    case HP_POWERUP:
+		color = new Color(255, 255, 255);
+		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid projectile");
 	}
