@@ -24,6 +24,9 @@ public class Main
 	}
 	room.createPowerupAtPosition(EntityType.ATTACKSPEED_POWERUP, room.getWidth() - 50, room.getHeight() / 2);
 	room.createPowerupAtPosition(EntityType.PIERCING_POWERUP, 100, 100);
+	for (int i = 0; i < 5; i++) {
+	    room.createPowerupAtPosition(EntityType.BOUNCER_POWERUP, i * room.getWidth() / 5, room.getHeight() - 80);
+	}
 	RoomViewer viewer = new RoomViewer(room);
 	viewer.show();
     }

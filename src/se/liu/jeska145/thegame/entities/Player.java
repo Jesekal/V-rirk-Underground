@@ -31,7 +31,7 @@ public class Player extends Entity implements AngleGetter
      */
     public Player(final int x, final int y, final int width, final int height, final Color color) {
 	super(x, y, width, height, color);
-	this.arrowProperties = new ProjectileProperties(1);
+	this.arrowProperties = new ProjectileProperties(1, 0);
     }
 
     public ProjectileProperties getArrowProperties() {
@@ -72,6 +72,11 @@ public class Player extends Entity implements AngleGetter
 	    case PIERCING_POWERUP:
 		int newPierce = currentProperties.getPierce() + 1;
 		currentProperties.setPierce(newPierce);
+		setArrowProperties(currentProperties);
+		break;
+	    case BOUNCER_POWERUP:
+		int newBounce = currentProperties.getBounces() + 1;
+		currentProperties.setBounces(newBounce);
 		setArrowProperties(currentProperties);
 		break;
 	}

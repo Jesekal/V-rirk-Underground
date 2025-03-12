@@ -1,5 +1,7 @@
 package se.liu.jeska145.thegame.entities;
 
+import se.liu.jeska145.thegame.util.Direction;
+
 import java.awt.*;
 
 /**
@@ -41,8 +43,10 @@ public abstract class Projectile extends Entity
 
     /**
      * Logic for when the projectile collides with a wall
+     *
+     * @param direction The wall it hit. (ex: Left means it collided with the leftside of the room)
      */
-    public abstract void borderCollision();
+    public abstract void borderCollision(Direction direction);
 
     /**
      * Logic for when the projectile collides with another entity.

@@ -166,7 +166,10 @@ public class Room
 	    Projectile projectile = it.next();
 	    projectile.update();
 	    if (isBorderCollison(projectile)) {
-		projectile.borderCollision();
+		int xPos = projectile.getX();
+		int yPos = projectile.getY();
+		Direction wall = getCollisionDirection(projectile);
+		projectile.borderCollision(wall);
 	    }
 	    if (projectile.isFriendly()) {
 		for (final Enemy enemy : enemies) {
@@ -230,6 +233,19 @@ public class Room
 	    }
 	}
 	return closest;
+    }
+
+    private Direction getCollisionDirection(Entity body) {
+	if (body.getX() < 0) {
+	    return Direction.LEFT;
+	} else if (body.getX() + body.getWidth() > width) {
+	    return Direction.RIGHT;
+	} else if (body.getY() < 0) {
+	    return Direction.UP;
+	} else if (body.getY() + body.getHeight() > height) {
+	    return Direction.DOWN;
+	}
+	return null; //If implemented correctly, this should never happen
     }
 
     private boolean entityCollision(Entity entity1, Entity entity2) {

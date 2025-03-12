@@ -1,5 +1,7 @@
 package se.liu.jeska145.thegame.entities;
 
+import se.liu.jeska145.thegame.util.Direction;
+
 import java.awt.*;
 
 /**
@@ -12,6 +14,7 @@ public class Arrow extends Projectile
 {
     private int damage = 0;
     private int pierce = 0;
+    private int bounces = 0;
 
     /**
      * Creates an instace of arrow
@@ -27,10 +30,11 @@ public class Arrow extends Projectile
      * @param damage damage the arrow deals to the target it hits
      */
     public Arrow(final int x, final int y, final int width, final int height, final Color color, final int speed, final float angle,
-		 final boolean friendly, final int damage, final int pierce) {
+		 final boolean friendly, final int damage, final int pierce, final int bounces) {
 	super(x, y, width, height, color, angle, speed, friendly);
 	this.damage = damage;
 	this.pierce = pierce;
+	this.bounces = bounces;
     }
 
     /**
@@ -46,8 +50,22 @@ public class Arrow extends Projectile
     /**
      * handles collisions between self and border of room
      */
-    @Override public void borderCollision() {
-	this.active = false;
+    @Override public void borderCollision(Direction direction) {
+	System.out.println("direction = " + direction + ", bouncec: " + this.bounces);
+	this.bounces--;
+	if (bounces < 0) {
+	    this.active = false;
+	}
+	switch (direction) {
+	    case UP:
+	    case DOWN:
+		this.angle *= -1;
+		break;
+	    case LEFT:
+	    case RIGHT:
+		this.angle = (float) Math.PI - this.angle;
+		break;
+	}
     }
 
     /**
