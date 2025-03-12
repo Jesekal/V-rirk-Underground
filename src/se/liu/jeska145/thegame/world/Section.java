@@ -1,0 +1,100 @@
+package se.liu.jeska145.thegame.world;
+
+import se.liu.jeska145.thegame.entities.Player;
+import se.liu.jeska145.thegame.ui.RoomViewer;
+import se.liu.jeska145.thegame.util.Direction;
+import se.liu.jeska145.thegame.util.RoomExitListener;
+
+import java.awt.*;
+
+public class Section implements RoomExitListener
+{
+    private Room[][] rooms;
+    private int rows;
+    private int cols;
+    private int roomWidth;
+    private int roomHeight;
+    private Color backgroundColor;
+    private int currentRow;
+    private int currentCol;
+    private Player player;
+    private RoomViewer roomViewer;
+
+    public Section(int rows, int cols, int roomWidth, int roomHeight, Color backgroundColor) {
+	this.rows = rows;
+	this.cols = cols;
+	this.roomWidth = roomWidth;
+	this.roomHeight = roomHeight;
+	this.backgroundColor = backgroundColor;
+	rooms = new Room[rows][cols];
+	generateRooms();
+    }
+
+    public void setRoomViewer(final RoomViewer roomViewer) {
+	this.roomViewer = roomViewer;
+    }
+
+    private void generateRooms() {
+	for (int row = 0; row < rows; row++) {
+	    for (int col = 0; col < cols; col++) {
+		rooms[row][col] = new Room(roomWidth, roomHeight, backgroundColor);
+		rooms[row][col].setRoomExitListener(this);
+		rooms[row][col].generateContent(10);        //TODO: 10 is placeholder, replace with real difficulty
+	    }
+	}
+    }
+
+    public Room getCurrentRoom() {
+	return rooms[currentRow][currentCol];
+    }
+
+    public void setPlayer(Player player, int startRow, int startCol) {
+	this.player = player;
+	this.currentRow = startRow;
+	this.currentCol = startCol;
+	getCurrentRoom().setPlayer(player);
+	player.setRoom(getCurrentRoom());
+    }
+
+    public void movePlayerToRoom(Direction direction) {
+	int newRow = currentRow;
+	int newCol = currentCol;
+	int newPlayerX = player.getX();
+	int newPlayerY = player.getY();
+
+	switch (direction) {
+	    case UP:
+		newRow = currentRow - 1;
+		newPlayerY = roomHeight - player.getHeight();
+		break;
+	    case DOWN:
+		newRow = currentRow + 1;
+		newPlayerY = 0;
+		break;
+	    case LEFT:
+		newCol = currentCol - 1;
+		newPlayerX = roomWidth - player.getWidth();
+		break;
+	    case RIGHT:
+		newCol = currentCol + 1;
+		newPlayerX = 0;
+		break;
+	}
+
+	if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols) {
+
+	    getCurrentRoom().removePlayer();
+	    currentRow = newRow;
+	    currentCol = newCol;
+	    Room newRoom = getCurrentRoom();
+	    newRoom.setPlayer(player);
+	    player.setPosition(newPlayerX, newPlayerY);
+	    player.setRoom(newRoom);
+	    roomViewer.setRoom(newRoom);
+	}
+    }
+
+    @Override public void onRoomExit(final Direction direction) {
+	movePlayerToRoom(direction);
+    }
+}

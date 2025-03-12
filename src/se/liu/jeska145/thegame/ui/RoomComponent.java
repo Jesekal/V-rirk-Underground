@@ -37,6 +37,10 @@ public class RoomComponent extends JComponent
 	setupKeyBindings();
     }
 
+    public void setRoom(final Room room) {
+	this.room = room;
+    }
+
     private void setupKeyBindings() {
 	InputMap in = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
 	ActionMap act = getActionMap();

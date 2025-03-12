@@ -10,11 +10,13 @@ import se.liu.jeska145.thegame.util.Direction;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.util.Position;
 import se.liu.jeska145.thegame.util.ProjectileProperties;
+import se.liu.jeska145.thegame.util.RoomExitListener;
 
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 /**
  * A room contains all entities that belong to that room.
@@ -32,6 +34,9 @@ public class Room
     private List<Projectile> projectiles;
     private List<Powerup> powerups;
     private EntityMaker entityMaker;
+    private boolean isActive = false;
+    private RoomExitListener exitListener;
+
 
     /**
      * Creates an instace of a room
@@ -83,13 +88,42 @@ public class Room
 
     public void setPlayer(final Player player) {
 	this.player = player;
+	this.isActive = true;
+    }
+
+    public void removePlayer() {
+	this.player = null;
+	this.isActive = false;
+    }
+
+    public void setRoomExitListener(RoomExitListener listener) {
+	this.exitListener = listener;
     }
 
     public void tick() {
-	updateEnemies();
-	updateProjectiles();
-	updatePowerups();
-	player.update();
+	if (isActive) {
+	    updateEnemies();
+	    updateProjectiles();
+	    updatePowerups();
+	    player.update();
+	}
+    }
+
+    /**
+     * Randomly generates content in the room
+     *
+     * @param difficultyLevel corresponds to the amount of enemies in the room
+     */
+    public void generateContent(final int difficultyLevel) {
+	final Random random = new Random();
+	final List<EntityType> availableEnemies = List.of(EntityType.CHASING_ENEMY, EntityType.FIRING_ENEMY);
+	for (int i = 0; i < difficultyLevel; i++) {
+	    int spawningAction = random.nextInt(availableEnemies.size());
+	    EntityType enemyToSpawn = availableEnemies.get(spawningAction);
+	    int ypos = random.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
+	    int xpos = random.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
+	    createEnemyAtPosition(enemyToSpawn, xpos, ypos);
+	}
     }
 
     public void createEnemyAtPosition(final EntityType type, final int x, final int y) {
@@ -209,12 +243,18 @@ public class Room
 		throw new IllegalArgumentException("Unexpected direction: " + direction);
 	}
 	if (isBorderCollision(player)) {
-	    //Move back if went outside
-	    player.setPosition(currentX, currentY);
+	    if (exitListener != null) {		//trying to exit room
+		exitListener.onRoomExit(direction);
+	    }
+
+	    //Move back if went outside and not into another room
+	    if (player != null) {
+		player.setPosition(currentX, currentY);
+	    }
+
 	}
 
     }
-
 
     private Position getClosestEnemy() {
 	//Returns the position of the enemy closest to the player

@@ -52,7 +52,8 @@ public abstract class Entity
     }
 
     public void setPosition(int x, int y) {
-	this.position = new Position(x, y);
+	this.position.setX(x);
+	this.position.setY(y);
     }
 
     public Position getPosition() {

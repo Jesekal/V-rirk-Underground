@@ -20,7 +20,7 @@ Katalogstruktur:
 TODO:
 - Dokumentation 
 - Fiende med distansattack (klar)
-- Powerups
+- Powerups (klar)
 - Rum-skapar algorithm
 - Röra sig mellan rum
 - Sektioner

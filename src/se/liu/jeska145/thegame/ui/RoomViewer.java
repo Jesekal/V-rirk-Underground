@@ -25,7 +25,11 @@ public class RoomViewer {
     public RoomViewer(final Room room) {
 	this.room = room;
 	roomComponent = new RoomComponent(room);
-	//room.addRoomListener(roomComponent);
+    }
+
+    public void setRoom(final Room room) {
+	this.room = room;
+	roomComponent.setRoom(room);
     }
 
     /**
