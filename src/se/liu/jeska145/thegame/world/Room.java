@@ -121,7 +121,7 @@ public class Room
     /**
      * Make the player shoot at closest target as long as a valid target exists
      */
-    public void userShootRequest () {
+    public void handlePlayerShootRequest() {
 	Position closest = getClosestEnemy();
 	if (closest != null) {
 	    int targetX = closest.getX();
@@ -135,7 +135,7 @@ public class Room
 	while (it.hasNext()) {
 	    Enemy enemy = it.next();
 	    enemy.update(player.getX(), player.getY());
-	    if (entityCollision(enemy, player)) {
+	    if (isEntityCollision(enemy, player)) {
 		player.changeHp(enemy.getDamage() * -1);
 		//enemy.setDead(true);
 		System.out.println(player.getHp());
@@ -150,7 +150,7 @@ public class Room
 	Iterator<Powerup> it = powerups.iterator();
 	while (it.hasNext()) {
 	    Powerup powerup = it.next();
-	    if (entityCollision(player, powerup)) {
+	    if (isEntityCollision(player, powerup)) {
 		player.pickUpPowerup(powerup);
 		powerup.setActive(false);
 	    }
@@ -165,20 +165,18 @@ public class Room
 	while (it.hasNext()) {
 	    Projectile projectile = it.next();
 	    projectile.update();
-	    if (isBorderCollison(projectile)) {
-		int xPos = projectile.getX();
-		int yPos = projectile.getY();
+	    if (isBorderCollision(projectile)) {
 		Direction wall = getCollisionDirection(projectile);
 		projectile.borderCollision(wall);
 	    }
 	    if (projectile.isFriendly()) {
 		for (final Enemy enemy : enemies) {
-		    if (entityCollision(projectile, enemy)) {
+		    if (isEntityCollision(projectile, enemy)) {
 			projectile.entityCollision(enemy);
 		    }
 		}
 	    }
-	    else if (entityCollision(projectile, player)) {
+	    else if (isEntityCollision(projectile, player)) {
 		projectile.entityCollision(player);
 	    }
 	    if (!projectile.isActive()) {
@@ -210,7 +208,7 @@ public class Room
 	    default:
 		throw new IllegalArgumentException("Unexpected direction: " + direction);
 	}
-	if (isBorderCollison(player)) {
+	if (isBorderCollision(player)) {
 	    //Move back if went outside
 	    player.setPosition(currentX, currentY);
 	}
@@ -245,10 +243,10 @@ public class Room
 	} else if (body.getY() + body.getHeight() > height) {
 	    return Direction.DOWN;
 	}
-	return null; //If implemented correctly, this should never happen
+	return null; //If implemented correctly as of 12/3 -25, this should never happen
     }
 
-    private boolean entityCollision(Entity entity1, Entity entity2) {
+    private boolean isEntityCollision(Entity entity1, Entity entity2) {
 	int x1 = entity1.getX();
 	int y1 = entity1.getY();
 	int w1 = entity1.getWidth();
@@ -265,7 +263,7 @@ public class Room
 	return xOverlap && yOverlap;
     }
 
-    private boolean isBorderCollison(Entity body) {
+    private boolean isBorderCollision(Entity body) {
 	return body.getX() < 0 || body.getY() < 0 ||
 	       body.getX() + body.getWidth() > width ||
 	       body.getY() + body.getHeight() > height;

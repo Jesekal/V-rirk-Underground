@@ -143,7 +143,7 @@ public class RoomComponent extends JComponent
 	    room.movePlayer(Direction.RIGHT);
 	}
 	if (enterPressed) {
-	    room.userShootRequest();
+	    room.handlePlayerShootRequest();
 	}
     }
 
