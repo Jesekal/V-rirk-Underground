@@ -1,7 +1,7 @@
 package se.liu.jeska145.thegame.util;
 
 /**
- * Projectileproperties sparar information om projektiler som kan ändras
+ * Projectileproperties saves non-static information about arrows
  *
  * @author jeska145
  */

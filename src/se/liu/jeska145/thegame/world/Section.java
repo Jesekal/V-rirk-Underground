@@ -7,6 +7,12 @@ import se.liu.jeska145.thegame.util.RoomExitListener;
 
 import java.awt.*;
 
+/**
+ * A section contains a 3x3 grid of rooms
+ * It handles the player moving between rooms as well as generating the rooms that exists within.
+ *
+ * @author jeska145
+ */
 public class Section implements RoomExitListener
 {
     private Room[][] rooms;
@@ -81,8 +87,8 @@ public class Section implements RoomExitListener
 		break;
 	}
 
-	if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols) {
-
+	if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols) { //If there is a room to move to
+	    //Update currentroom and put player in new correct position
 	    getCurrentRoom().removePlayer();
 	    currentRow = newRow;
 	    currentCol = newCol;

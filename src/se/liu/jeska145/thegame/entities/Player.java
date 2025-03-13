@@ -18,7 +18,7 @@ public class Player extends Entity implements AngleGetter
     private int maxHp = 100;
     private Room room = null;
     private int fireCooldown = 0;
-    private int maxFireCooldown = 128;
+    private int maxFireCooldown = 64;
     private ProjectileProperties arrowProperties = null;
 
     /***
@@ -76,7 +76,10 @@ public class Player extends Entity implements AngleGetter
 	ProjectileProperties currentProperties = this.getArrowProperties();
 	switch (type) {
 	    case ATTACKSPEED_POWERUP:
-		this.maxFireCooldown /= 2;
+		if (maxFireCooldown > 1) {
+		    this.maxFireCooldown /= 2;
+		}
+		fireCooldown = 0;	//reset shooting cooldown
 		break;
 	    case PIERCING_POWERUP:
 		int newPierce = currentProperties.getPierce() + 1;

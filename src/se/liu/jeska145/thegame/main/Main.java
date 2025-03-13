@@ -9,6 +9,9 @@ import se.liu.jeska145.thegame.world.Section;
 
 import java.awt.*;
 
+/**
+ * Main handles setting up the game
+ */
 public class Main
 {
     public static void main(String[] args) {
