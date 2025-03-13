@@ -49,6 +49,7 @@ public class Arrow extends Projectile
 
     /**
      * handles collisions between self and border of room
+     * Either the arrow bounces, or it breaks
      */
     @Override public void borderCollision(Direction direction) {
 	this.bounces--;

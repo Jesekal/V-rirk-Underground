@@ -11,6 +11,8 @@ import java.awt.*;
 
 /**
  * Main handles setting up the game
+ *
+ * @author jeska145
  */
 public class Main
 {
@@ -20,7 +22,8 @@ public class Main
 	int roomHeight = screenSize.height;
 
 	Section currentSection = new Section(3,3,roomWidth, roomHeight, Color.BLACK);
-	currentSection.setPlayer(new Player(roomWidth - 10, roomHeight - 10, 10, 10, Color.BLUE), 0, 0);
+	currentSection.generateRooms();
+	currentSection.setPlayer(new Player(0, 0, 10, 10, Color.BLUE), 0, 0);
 	Room currentRoom = currentSection.getCurrentRoom();
 
 	RoomViewer viewer = new RoomViewer(currentRoom);

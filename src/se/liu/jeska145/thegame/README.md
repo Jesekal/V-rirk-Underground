@@ -21,7 +21,7 @@ TODO:
 - Dokumentation 
 - Fiende med distansattack (klar)
 - Powerups (klar)
-- Rum-skapar algorithm
-- Röra sig mellan rum
+- Rum-skapar algorithm (lägg till powerups)
+- Röra sig mellan rum (klar)
 - Sektioner
 - Bossar

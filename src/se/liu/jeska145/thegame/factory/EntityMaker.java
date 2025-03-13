@@ -1,6 +1,7 @@
 package se.liu.jeska145.thegame.factory;
 
 import se.liu.jeska145.thegame.entities.FiringEnemy;
+import se.liu.jeska145.thegame.entities.HomingProjectile;
 import se.liu.jeska145.thegame.entities.Powerup;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.entities.Arrow;
@@ -76,6 +77,9 @@ public class EntityMaker
 		break;
 	    case EVIL_ARROW:
 		p = new Arrow(x- offset, y- offset, size, size, Color.RED, 10, angle, false, 5, 1, 0);
+		break;
+	    case HOMING_PROJECTILE:
+		p = new HomingProjectile(x - offset, y - offset, size, size, Color.RED, angle, 10, false, room.getPlayer());
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid projectile");

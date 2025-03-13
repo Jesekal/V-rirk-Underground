@@ -33,14 +33,14 @@ public class Section implements RoomExitListener
 	this.roomHeight = roomHeight;
 	this.backgroundColor = backgroundColor;
 	rooms = new Room[rows][cols];
-	generateRooms();
+	//generateRooms();
     }
 
     public void setRoomViewer(final RoomViewer roomViewer) {
 	this.roomViewer = roomViewer;
     }
 
-    private void generateRooms() {
+    public void generateRooms() {
 	for (int row = 0; row < rows; row++) {
 	    for (int col = 0; col < cols; col++) {
 		rooms[row][col] = new Room(roomWidth, roomHeight, backgroundColor);
