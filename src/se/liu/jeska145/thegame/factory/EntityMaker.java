@@ -2,6 +2,7 @@ package se.liu.jeska145.thegame.factory;
 
 import se.liu.jeska145.thegame.entities.FiringEnemy;
 import se.liu.jeska145.thegame.entities.HomingProjectile;
+import se.liu.jeska145.thegame.entities.HomingProjectileBoss;
 import se.liu.jeska145.thegame.entities.Powerup;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.entities.Arrow;
@@ -48,6 +49,9 @@ public class EntityMaker
 		break;
 	    case FIRING_ENEMY:
 		e = new FiringEnemy(x, y, 15, 15, Color.ORANGE, 2, room);
+		break;
+	    case HOMING_PROJECTILE_BOSS:
+		e = new HomingProjectileBoss(x,y, 50, 50, Color.RED, 5, room);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid enemy");

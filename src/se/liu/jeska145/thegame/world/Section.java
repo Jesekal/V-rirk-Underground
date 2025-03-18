@@ -45,6 +45,10 @@ public class Section implements RoomExitListener
 	    for (int col = 0; col < cols; col++) {
 		rooms[row][col] = new Room(roomWidth, roomHeight, backgroundColor);
 		rooms[row][col].setRoomExitListener(this);
+		if (row == rows - 1 && col == cols - 1) {	//Last iteration is boss room
+		    rooms[row][col].generateBoss(10);
+		    break;
+		}
 		rooms[row][col].generateContent(10);        //TODO: 10 is placeholder, replace with real difficulty
 	    }
 	}

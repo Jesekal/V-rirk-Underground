@@ -12,8 +12,9 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
     private int maxFireCooldown = 25;
     private Room room = null;
 
-    protected HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
+    public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
 	super(x, y, width, height, color, damage);
+	this.room = room;
     }
 
     private void reduceFireCooldown() {

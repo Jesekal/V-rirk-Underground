@@ -2,6 +2,7 @@ package se.liu.jeska145.thegame.world;
 
 import se.liu.jeska145.thegame.entities.Enemy;
 import se.liu.jeska145.thegame.entities.Entity;
+import se.liu.jeska145.thegame.entities.HomingProjectileBoss;
 import se.liu.jeska145.thegame.entities.Player;
 import se.liu.jeska145.thegame.entities.Powerup;
 import se.liu.jeska145.thegame.entities.Projectile;
@@ -124,6 +125,13 @@ public class Room
 	    int xpos = random.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
 	    createEnemyAtPosition(enemyToSpawn, xpos, ypos);
 	}
+    }
+
+    public void generateBoss(final int difficultyLevel) {
+	final Random random = new Random();
+	int ypos = random.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
+	int xpos = random.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
+	createEnemyAtPosition(EntityType.HOMING_PROJECTILE_BOSS, xpos, ypos);
     }
 
     public void createEnemyAtPosition(final EntityType type, final int x, final int y) {
