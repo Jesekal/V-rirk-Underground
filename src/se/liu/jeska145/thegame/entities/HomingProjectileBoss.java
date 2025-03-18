@@ -35,4 +35,6 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
 	    fireCooldown = maxFireCooldown;
 	}
     }
+
+
 }

@@ -19,7 +19,7 @@ public class HomingProjectile extends Projectile implements AngleGetter
     @Override
     public void update() {
 	if (target != null) {
-	    float targetAngle = getAngle(target.getX(), target.getY());
+	    float targetAngle = normalizeAngle(getAngle(target.getX(), target.getY()));
 	    float angleDifference = targetAngle - this.angle;
 	    float turnRate = 0.05f;
 
@@ -49,5 +49,11 @@ public class HomingProjectile extends Projectile implements AngleGetter
 	    this.active = false;
 	    target.changeHp(-damage);
 	}
+    }
+
+    private float normalizeAngle(float angle) {
+	while (angle < -Math.PI) angle += (float) (2 * Math.PI);
+	while (angle > Math.PI) angle -= (float) (2 * Math.PI);
+	return angle;
     }
 }

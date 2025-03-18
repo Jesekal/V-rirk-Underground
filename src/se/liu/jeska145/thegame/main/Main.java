@@ -23,7 +23,7 @@ public class Main
 
 	Section currentSection = new Section(3,3,roomWidth, roomHeight, Color.BLACK);
 	currentSection.generateRooms();
-	currentSection.setPlayer(new Player(0, 0, 10, 10, Color.BLUE), 0, 0);
+	currentSection.setPlayer(new Player(0, 0, 10, 10, Color.BLUE), 2, 2);
 	Room currentRoom = currentSection.getCurrentRoom();
 
 	RoomViewer viewer = new RoomViewer(currentRoom);
