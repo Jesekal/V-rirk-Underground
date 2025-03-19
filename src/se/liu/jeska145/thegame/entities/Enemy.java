@@ -16,8 +16,9 @@ public abstract class Enemy extends Entity
     protected int health = 0;
 
 
-    protected Enemy(int x, int y, int width, int height, Color color, int damage) {
+    protected Enemy(int x, int y, int width, int height, Color color, int damage, int health) {
 	super(x, y, width, height, color);
+	this.health = health;
 	this.damage = damage;
 	this.dead = false;
     }

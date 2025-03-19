@@ -6,6 +6,11 @@ import se.liu.jeska145.thegame.world.Room;
 
 import java.awt.*;
 
+/**
+ * A boss that shoots homing projectile towards the player in timed intervalls
+ *
+ * @author jeska145
+ */
 public class HomingProjectileBoss extends Enemy implements AngleGetter
 {
     private int fireCooldown = 50;
@@ -13,9 +18,8 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
     private Room room = null;
 
     public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
-	super(x, y, width, height, color, damage);
+	super(x, y, width, height, color, damage, 15);
 	this.room = room;
-	this.health = 15;
     }
 
     private void reduceFireCooldown() {
@@ -45,6 +49,4 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
 	    fireCooldown = maxFireCooldown;
 	}
     }
-
-
 }

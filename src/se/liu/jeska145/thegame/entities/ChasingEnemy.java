@@ -24,9 +24,8 @@ public class ChasingEnemy extends Enemy implements AngleGetter
      * @param damage the damage the enemy does per tick when in contact with player
      */
     public ChasingEnemy(int x, int y, int width, int height, Color color, int damage) {
-	super(x, y, width, height, color, damage);
+	super(x, y, width, height, color, damage, 1);
 	this.speed = 3;
-	this.health = 1;
     }
 
     /**

@@ -76,7 +76,7 @@ public class Arrow extends Projectile
 	if(isFriendly()) {
 	    //Friendly arrow should only collide with enemies
 	    if (other instanceof Enemy) {
-		((Enemy) other).damage(1);
+		((Enemy) other).damage(damage);
 		this.pierce--;
 		if (this.pierce <= 0) {
 		    this.active = false;

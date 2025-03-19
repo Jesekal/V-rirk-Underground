@@ -27,9 +27,8 @@ public class FiringEnemy extends Enemy implements AngleGetter
      * @param room the room the enemy is located in
      */
     public FiringEnemy(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
-	super(x, y, width, height, color, damage);
+	super(x, y, width, height, color, damage, 2);
 	this.room = room;
-	this.health = 2;
     }
 
     private void reduceFireCooldown() {

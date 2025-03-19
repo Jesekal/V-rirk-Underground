@@ -4,6 +4,9 @@ import se.liu.jeska145.thegame.util.EntityType;
 
 import java.awt.*;
 
+/**
+ * Powerups spawn in diffrent rooms and enhance the players
+ */
 public class Powerup extends Entity
 {
     private EntityType type;
