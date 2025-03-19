@@ -15,6 +15,7 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
     public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
 	super(x, y, width, height, color, damage);
 	this.room = room;
+	this.health = 15;
     }
 
     private void reduceFireCooldown() {
@@ -23,11 +24,20 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
 
     private void shoot(final int x, final int y) {
 	float targetAngle = getAngle(x, y);
+	float shotAngleOffsett = 0.8f;
 	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
 	int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
+	this.room.createProjectileAtPosition(EntityType.HOMING_PROJECTILE, xPos, yPos, targetAngle + shotAngleOffsett);
 	this.room.createProjectileAtPosition(EntityType.HOMING_PROJECTILE, xPos, yPos, targetAngle);
+	this.room.createProjectileAtPosition(EntityType.HOMING_PROJECTILE, xPos, yPos, targetAngle - shotAngleOffsett);
     }
 
+    /**
+     * Shoots 3 homing shots towards the player every 50th tick
+     *
+     * @param playerX the position of the target (the player) in x-axis
+     * @param playerY the position of the target (the player) in y-axis
+     */
     @Override public void update(final int playerX, final int playerY) {
 	reduceFireCooldown();
 	if (fireCooldown <= 0) {

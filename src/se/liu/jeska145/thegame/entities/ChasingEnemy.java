@@ -26,6 +26,7 @@ public class ChasingEnemy extends Enemy implements AngleGetter
     public ChasingEnemy(int x, int y, int width, int height, Color color, int damage) {
 	super(x, y, width, height, color, damage);
 	this.speed = 3;
+	this.health = 1;
     }
 
     /**

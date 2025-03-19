@@ -13,6 +13,7 @@ public abstract class Enemy extends Entity
 {
     protected int damage;
     protected boolean dead;
+    protected int health = 0;
 
 
     protected Enemy(int x, int y, int width, int height, Color color, int damage) {
@@ -45,7 +46,14 @@ public abstract class Enemy extends Entity
 	return dead;
     }
 
-    public void setDead(final boolean dead) {
+    private void setDead(final boolean dead) {
 	this.dead = dead;
+    }
+
+    public void damage(final int damage) {
+	this.health -= damage;
+	if (this.health <= 0) {
+	    setDead(true);
+	}
     }
 }

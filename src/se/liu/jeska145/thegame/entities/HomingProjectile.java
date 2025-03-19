@@ -6,6 +6,11 @@ import se.liu.jeska145.thegame.util.Direction;
 import java.awt.*;
 import java.util.Objects;
 
+/**
+ *Homingprojectile is the projectile of one of the bss that has a homing effect on the player
+ *
+ * @author jeska145
+ */
 public class HomingProjectile extends Projectile implements AngleGetter
 {
     private Player target = null;
@@ -21,7 +26,7 @@ public class HomingProjectile extends Projectile implements AngleGetter
 	if (target != null) {
 	    float targetAngle = normalizeAngle(getAngle(target.getX(), target.getY()));
 	    float angleDifference = targetAngle - this.angle;
-	    float turnRate = 0.05f;
+	    float turnRate = 0.04f;
 
 	    if (Math.abs(angleDifference) < turnRate) {
 		this.angle = targetAngle;
