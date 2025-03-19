@@ -77,7 +77,7 @@ public class EntityMaker
 		ProjectileProperties properties = this.room.getProjectileProperties();
 		int pierce = properties.getPierce();
 		int bounces = properties.getBounces();
-		p = new Arrow(x - offset, y - offset, size, size, Color.CYAN, 10, angle, true, 5, pierce, bounces);
+		p = new Arrow(x - offset, y - offset, size, size, Color.CYAN, 10, angle, true, 1, pierce, bounces);
 		break;
 	    case EVIL_ARROW:
 		p = new Arrow(x- offset, y- offset, size, size, Color.RED, 10, angle, false, 5, 1, 0);
@@ -108,7 +108,7 @@ public class EntityMaker
 		color = new Color(255, 255, 255);
 		break;
 	    default:
-		throw new IllegalArgumentException(type + " is not a valid projectile");
+		throw new IllegalArgumentException(type + " is not a valid powerup");
 	}
 	Powerup p = new Powerup(x, y, size, size, color, type);
 	return p;

@@ -13,7 +13,7 @@ Katalogstruktur:
 │-- /factory         # Skapar entiteter
 │-- /world           # Rummen och deras hantering
 │-- /ui              # Gränssnitt
-│-- /main            # Spelets huvudloop
+│-- /main            # Startar upp spelet
 │-- /util            # Hjälpklasser
 │-- README.md        # Dokumentation
 

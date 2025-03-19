@@ -102,7 +102,7 @@ public class Room
     }
 
     public void tick() {
-	if (isActive) {
+	if (isActive) {		//This method should not be called at all if the room is not active, isActive is safety measure
 	    updateEnemies();
 	    updateProjectiles();
 	    updatePowerups();
@@ -118,6 +118,15 @@ public class Room
     public void generateContent(final int difficultyLevel) {
 	final Random random = new Random();
 	final List<EntityType> availableEnemies = List.of(EntityType.CHASING_ENEMY, EntityType.FIRING_ENEMY);
+
+	if (random.nextBoolean()) {	//Spawn a random powerup in half of rooms
+	    final List<EntityType> availablePowerups =
+		    List.of(EntityType.ATTACKSPEED_POWERUP, EntityType.PIERCING_POWERUP, EntityType.HP_POWERUP, EntityType.BOUNCER_POWERUP);
+	    int spawningAction = random.nextInt(availablePowerups.size());
+	    EntityType powerUpToSpawn = availablePowerups.get(spawningAction);
+	    createPowerupAtPosition(powerUpToSpawn, getWidth()/2, getHeight()/2);
+	}
+
 	for (int i = 0; i < difficultyLevel; i++) {
 	    int spawningAction = random.nextInt(availableEnemies.size());
 	    EntityType enemyToSpawn = availableEnemies.get(spawningAction);

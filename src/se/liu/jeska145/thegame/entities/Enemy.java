@@ -51,8 +51,13 @@ public abstract class Enemy extends Entity
 	this.dead = dead;
     }
 
+    /**
+     * Damages the enemy
+     * @param damage hom much
+     */
     public void damage(final int damage) {
 	this.health -= damage;
+	System.out.println("damage taken = " + damage + " health = " + health);
 	if (this.health <= 0) {
 	    setDead(true);
 	}

@@ -18,7 +18,7 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
     private Room room = null;
 
     public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
-	super(x, y, width, height, color, damage, 15);
+	super(x, y, width, height, color, damage, 20);
 	this.room = room;
     }
 
