@@ -40,16 +40,16 @@ public class Section implements RoomExitListener
 	this.roomViewer = roomViewer;
     }
 
-    public void generateRooms() {
+    public void generateRooms(int difficultyLevel) {
 	for (int row = 0; row < rows; row++) {
 	    for (int col = 0; col < cols; col++) {
 		rooms[row][col] = new Room(roomWidth, roomHeight, backgroundColor);
 		rooms[row][col].setRoomExitListener(this);
 		if (row == rows - 1 && col == cols - 1) {	//Last iteration is boss room
-		    rooms[row][col].generateBoss(10);
+		    rooms[row][col].generateBoss(difficultyLevel);
 		    break;
 		}
-		rooms[row][col].generateContent(10);        //TODO: 10 is placeholder, replace with real difficulty
+		rooms[row][col].generateContent(difficultyLevel);
 	    }
 	}
     }
