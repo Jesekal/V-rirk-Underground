@@ -33,7 +33,7 @@ public class Main
 	Room currentRoom = currentSection.getCurrentRoom();
 
 	RoomViewer viewer = new RoomViewer(currentRoom);
-	currentSection.setRoomViewer(viewer);
+	world.setRoomViewer(viewer);
 	viewer.show();
     }
 }

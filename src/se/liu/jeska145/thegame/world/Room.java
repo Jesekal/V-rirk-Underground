@@ -83,6 +83,16 @@ public class Room
 	return powerups;
     }
 
+    public List<HomingProjectileBoss> getBosses () {
+	List<HomingProjectileBoss> bosses = new ArrayList<>();
+	for (Enemy enemy : enemies) {
+	    if (enemy instanceof HomingProjectileBoss) {
+		bosses.add((HomingProjectileBoss) enemy);
+	    }
+	}
+	return bosses;
+    }
+
     public ProjectileProperties getProjectileProperties() {
 	return getPlayer().getArrowProperties();
     }

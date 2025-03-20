@@ -1,6 +1,7 @@
 package se.liu.jeska145.thegame.entities;
 
 import se.liu.jeska145.thegame.util.AngleGetter;
+import se.liu.jeska145.thegame.util.BossKillListener;
 import se.liu.jeska145.thegame.util.EntityType;
 import se.liu.jeska145.thegame.world.Room;
 
@@ -16,10 +17,15 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
     private int fireCooldown = 50;
     private int maxFireCooldown = 25;
     private Room room = null;
+    private BossKillListener bossKillListener = null;
 
     public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
-	super(x, y, width, height, color, damage, 20);
+	super(x, y, width, height, color, damage, 5);
 	this.room = room;
+    }
+
+    public void setBossKillListener(final BossKillListener bossKillListener) {
+	this.bossKillListener = bossKillListener;
     }
 
     private void reduceFireCooldown() {
@@ -47,6 +53,13 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
 	if (fireCooldown <= 0) {
 	    shoot(playerX, playerY);
 	    fireCooldown = maxFireCooldown;
+	}
+    }
+
+    @Override protected void setDead(final boolean dead) {
+	super.setDead(dead);
+	if (bossKillListener != null) {
+	    bossKillListener.onBossKill();
 	}
     }
 }

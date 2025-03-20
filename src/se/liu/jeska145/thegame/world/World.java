@@ -1,7 +1,10 @@
 package se.liu.jeska145.thegame.world;
 
+import se.liu.jeska145.thegame.entities.HomingProjectileBoss;
 import se.liu.jeska145.thegame.entities.Player;
 import se.liu.jeska145.thegame.ui.RoomComponent;
+import se.liu.jeska145.thegame.ui.RoomViewer;
+import se.liu.jeska145.thegame.util.BossKillListener;
 
 import java.awt.*;
 
@@ -10,7 +13,7 @@ import java.awt.*;
  *
  * @author jeska145
  */
-public class World
+public class World implements BossKillListener
 {
     private static final int SECTION_SIZE = 3;
     private Dimension screenSize = RoomComponent.getScreenSize();
@@ -19,19 +22,14 @@ public class World
     Section currentSection = null;
     private int currentSectionIndex = 0;
     private Player player = null;
+    private RoomViewer roomViewer = null;
 
     public World(final Player player) {
         this.player = player;
     }
 
-    /**
-     * Generates and moves the player to a new section.
-     */
-    public void generateNextSection() {
-	currentSection = new Section(SECTION_SIZE, SECTION_SIZE, roomWidth, roomHeight, Color.BLACK);
-        currentSection.generateRooms(getDifficulty());
-        currentSectionIndex++;
-        currentSection.setPlayer(player, 0, 0);
+    public void setRoomViewer(final RoomViewer roomViewer) {
+        this.roomViewer = roomViewer;
     }
 
     private int getDifficulty() {
@@ -44,5 +42,25 @@ public class World
 
     public Section getcurrentSection() {
         return currentSection;
+    }
+
+    /**
+     * Generates and moves the player to a new section.
+     */
+    public void generateNextSection() {
+        currentSection = new Section(SECTION_SIZE, SECTION_SIZE, roomWidth, roomHeight, Color.BLACK);
+        currentSection.generateRooms(getDifficulty());
+        currentSection.setPlayer(player, 2, 2);
+        currentSection.setRoomViewer(roomViewer);
+        roomViewer.setRoom(currentSection.getCurrentRoom());
+        for (HomingProjectileBoss boss : currentSection.getCurrentRoom().getBosses()) {
+            boss.setBossKillListener(this);
+        }
+    }
+
+    @Override public void onBossKill() {
+        currentSectionIndex++;
+        generateNextSection();
+        System.out.println("boss döddad");
     }
 }

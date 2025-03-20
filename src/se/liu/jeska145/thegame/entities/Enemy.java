@@ -47,7 +47,7 @@ public abstract class Enemy extends Entity
 	return dead;
     }
 
-    private void setDead(final boolean dead) {
+    protected void setDead(final boolean dead) {
 	this.dead = dead;
     }
 
