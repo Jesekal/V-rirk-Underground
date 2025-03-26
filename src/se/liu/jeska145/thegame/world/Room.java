@@ -111,6 +111,10 @@ public class Room
 	this.exitListener = listener;
     }
 
+    @Override public String toString() {
+	return "Room. Is active? " + isActive;
+    }
+
     public void tick() {
 	if (isActive) {		//This method should not be called at all if the room is not active, isActive is safety measure
 	    updateEnemies();

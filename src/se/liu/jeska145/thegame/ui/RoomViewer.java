@@ -22,8 +22,7 @@ public class RoomViewer {
      * Creates an instance of roomviewer that will display a room with the help of a roomcomponent
      * @param room the room that will be shown
      */
-    public RoomViewer(final Room room) {
-	this.room = room;
+    public RoomViewer() {
 	roomComponent = new RoomComponent(room);
     }
 

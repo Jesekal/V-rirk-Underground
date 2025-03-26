@@ -28,11 +28,13 @@ public class Main
 //	Room currentRoom = currentSection.getCurrentRoom();
 
 	World world = new World(new Player(0, 0, 10, 10, Color.BLUE));
+	RoomViewer viewer = new RoomViewer();
+	world.setRoomViewer(viewer);
 	world.generateNextSection();
 	Section currentSection = world.getcurrentSection();
 	Room currentRoom = currentSection.getCurrentRoom();
 
-	RoomViewer viewer = new RoomViewer(currentRoom);
+
 	world.setRoomViewer(viewer);
 	viewer.show();
     }

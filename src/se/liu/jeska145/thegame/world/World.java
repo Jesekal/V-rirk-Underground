@@ -50,10 +50,12 @@ public class World implements BossKillListener
     public void generateNextSection() {
         currentSection = new Section(SECTION_SIZE, SECTION_SIZE, roomWidth, roomHeight, Color.BLACK);
         currentSection.generateRooms(getDifficulty());
-        currentSection.setPlayer(player, 2, 2);
+        currentSection.setPlayer(player, 0, 0);
+        player.setPosition(0,0);
         currentSection.setRoomViewer(roomViewer);
+        System.out.println(currentSection.getCurrentRoom().toString());
         roomViewer.setRoom(currentSection.getCurrentRoom());
-        for (HomingProjectileBoss boss : currentSection.getCurrentRoom().getBosses()) {
+        for (HomingProjectileBoss boss : currentSection.getBosses()) {
             boss.setBossKillListener(this);
         }
     }

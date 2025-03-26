@@ -1,11 +1,15 @@
 package se.liu.jeska145.thegame.world;
 
+import se.liu.jeska145.thegame.entities.Enemy;
+import se.liu.jeska145.thegame.entities.HomingProjectileBoss;
 import se.liu.jeska145.thegame.entities.Player;
 import se.liu.jeska145.thegame.ui.RoomViewer;
 import se.liu.jeska145.thegame.util.Direction;
 import se.liu.jeska145.thegame.util.RoomExitListener;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A section contains a 3x3 grid of rooms
@@ -38,6 +42,16 @@ public class Section implements RoomExitListener
 
     public void setRoomViewer(final RoomViewer roomViewer) {
 	this.roomViewer = roomViewer;
+    }
+
+    public List<HomingProjectileBoss> getBosses() {
+	List<HomingProjectileBoss> allBosses = new ArrayList<>();
+	for (Room[] row : rooms) {
+	    for (Room room : row) {
+		allBosses.addAll(room.getBosses());
+	    }
+	}
+	return allBosses;
     }
 
     public void generateRooms(int difficultyLevel) {
