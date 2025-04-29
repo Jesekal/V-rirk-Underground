@@ -2,9 +2,12 @@ package se.liu.jeska145.thegame.entities;
 
 import se.liu.jeska145.thegame.util.AngleGetter;
 import se.liu.jeska145.thegame.util.EntityType;
+import se.liu.jeska145.thegame.util.GameOverListener;
 import se.liu.jeska145.thegame.util.ProjectileProperties;
 import se.liu.jeska145.thegame.world.Room;
 
+import java.util.List;
+import java.util.ArrayList;
 import java.awt.*;
 
 /**
@@ -13,13 +16,17 @@ import java.awt.*;
  */
 public class Player extends Entity implements AngleGetter
 {
+    private int initialMaxHp = 100;
+    private int initialMaxFireCooldown = 64;
+    private ProjectileProperties initialProjectileProperties = new ProjectileProperties(1, 0);
     private int speed = 5;
-    private int hp = 100;
-    private int maxHp = 100;
+    private int hp = initialMaxHp;
+    private int maxHp = initialMaxHp;
     private Room room = null;
     private int fireCooldown = 0;
-    private int maxFireCooldown = 64;
-    private ProjectileProperties arrowProperties = null;
+    private int maxFireCooldown = initialMaxFireCooldown;
+    private ProjectileProperties arrowProperties = initialProjectileProperties;
+    private List<GameOverListener> gameOverListeners = new ArrayList<>();
 
     /***
      * Create new player at specific location
@@ -32,7 +39,6 @@ public class Player extends Entity implements AngleGetter
      */
     public Player(final int x, final int y, final int width, final int height, final Color color) {
 	super(x, y, width, height, color);
-	this.arrowProperties = new ProjectileProperties(1, 0);
     }
 
     public ProjectileProperties getArrowProperties() {
@@ -69,6 +75,24 @@ public class Player extends Entity implements AngleGetter
 
     public void update() {
 	this.fireCooldown--;
+    }
+
+    public void reset() {
+	this.maxHp = initialMaxHp;
+	this.maxFireCooldown = initialMaxFireCooldown;
+	this.hp = maxHp;
+	this.fireCooldown = 0;
+	this.arrowProperties = initialProjectileProperties;
+    }
+
+    public void addGameOverListener(GameOverListener listener) {
+	gameOverListeners.add(listener);
+    }
+
+    private void notifyGameOverListeners() {
+	for (GameOverListener listener : gameOverListeners) {
+	    listener.gameOver();
+	}
     }
 
     public void pickUpPowerup(Powerup powerup) {
@@ -124,6 +148,7 @@ public class Player extends Entity implements AngleGetter
 	hp += changeAmount;
 	if (hp <= 0) {
 	    System.out.println("Död, gameover");
+	    notifyGameOverListeners();
 	}
     }
 }

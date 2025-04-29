@@ -174,6 +174,17 @@ public class RoomComponent extends JComponent
 	g.fillRect(0, 0, getWidth(), getHeight());
 	g.setColor(player.getColor());
 	g.fillRect(player.getX(), player.getY(), player.getWidth(), player.getHeight());
+
+	//paint the player healthbar
+	int barWidth = 30;
+	int barHeight = 8;
+	int barX = player.getX() - barWidth / 2 + player.getWidth() / 2;
+	int barY = player.getY() - barHeight - 2;
+	int currentHpWidth = (int) ((player.getHp() / (double) player.getMaxHp()) * barWidth);
+	g.setColor(Color.RED);
+	g.fillRect(barX, barY, barWidth, barHeight);
+	g.setColor(Color.GREEN);
+	g.fillRect(barX, barY, currentHpWidth, barHeight);
 	//paint all entities
 	for (Enemy e : room.getEnemies()) {
 	    g.setColor(e.getColor());

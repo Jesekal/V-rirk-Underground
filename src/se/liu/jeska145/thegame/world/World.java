@@ -5,6 +5,7 @@ import se.liu.jeska145.thegame.entities.Player;
 import se.liu.jeska145.thegame.ui.RoomComponent;
 import se.liu.jeska145.thegame.ui.RoomViewer;
 import se.liu.jeska145.thegame.util.BossKillListener;
+import se.liu.jeska145.thegame.util.GameOverListener;
 
 import java.awt.*;
 
@@ -13,7 +14,7 @@ import java.awt.*;
  *
  * @author jeska145
  */
-public class World implements BossKillListener
+public class World implements BossKillListener, GameOverListener
 {
     private static final int SECTION_SIZE = 3;
     private Dimension screenSize = RoomComponent.getScreenSize();
@@ -26,6 +27,7 @@ public class World implements BossKillListener
 
     public World(final Player player) {
         this.player = player;
+        player.addGameOverListener(this);
     }
 
     public void setRoomViewer(final RoomViewer roomViewer) {
@@ -42,6 +44,10 @@ public class World implements BossKillListener
 
     public Section getcurrentSection() {
         return currentSection;
+    }
+
+    public void addGameOverListener(GameOverListener listener) {
+        getPlayer().addGameOverListener(listener);
     }
 
     /**
@@ -64,5 +70,14 @@ public class World implements BossKillListener
         currentSectionIndex++;
         generateNextSection();
         System.out.println("boss döddad");
+    }
+
+    @Override
+    public void gameOver() {
+        System.out.println("Game over! Restarting world...");
+
+        currentSectionIndex = 0;
+        generateNextSection();
+        player.reset();
     }
 }
