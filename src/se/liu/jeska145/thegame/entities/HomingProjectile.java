@@ -45,11 +45,11 @@ public class HomingProjectile extends Projectile implements AngleGetter
     }
 
 
-    @Override public void borderCollision(final Direction direction) {
+    @Override public void handleBorderCollision(final Direction direction) {
 	this.active = false;
     }
 
-    @Override public void entityCollision(final Entity other) {
+    @Override public void handleEntityCollision(final Entity other) {
 	if (Objects.equals(other, target)) {
 	    this.active = false;
 	    target.changeHp(-damage);

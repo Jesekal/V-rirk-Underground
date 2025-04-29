@@ -12,9 +12,9 @@ import java.awt.*;
  */
 public class Arrow extends Projectile
 {
-    private int damage = 0;
-    private int pierce = 0;
-    private int bounces = 0;
+    private int damage;
+    private int pierce;
+    private int bounces;
 
     /**
      * Creates an instace of arrow
@@ -51,7 +51,7 @@ public class Arrow extends Projectile
      * handles collisions between self and border of room
      * Either the arrow bounces, or it breaks
      */
-    @Override public void borderCollision(Direction direction) {
+    @Override public void handleBorderCollision(Direction direction) {
 	this.bounces--;
 	if (bounces < 0) {
 	    this.active = false;
@@ -72,7 +72,7 @@ public class Arrow extends Projectile
      * handles collision between self and other entities
      * @param other the entity that the arrow collided with
      */
-    @Override public void entityCollision(final Entity other) {
+    @Override public void handleEntityCollision(final Entity other) {
 	if(isFriendly()) {
 	    //Friendly arrow should only collide with enemies
 	    if (other instanceof Enemy) {

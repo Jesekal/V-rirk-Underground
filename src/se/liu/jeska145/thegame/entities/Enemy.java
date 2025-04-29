@@ -13,7 +13,7 @@ public abstract class Enemy extends Entity
 {
     protected int damage;
     protected boolean dead;
-    protected int health = 0;
+    protected int health;
 
 
     protected Enemy(int x, int y, int width, int height, Color color, int damage, int health) {
@@ -33,14 +33,6 @@ public abstract class Enemy extends Entity
 
     public int getDamage() {
 	return damage;
-    }
-
-    /**
-     * Sets the the amount of damage the enemy is which each attack.
-     * @param damage damage per hit.
-     */
-    public void setDamage(final int damage) {
-	this.damage = damage;
     }
 
     public boolean isDead() {

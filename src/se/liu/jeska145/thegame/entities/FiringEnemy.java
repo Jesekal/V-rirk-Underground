@@ -11,9 +11,9 @@ import java.awt.*;
  */
 public class FiringEnemy extends Enemy implements AngleGetter
 {
-    private int fireCooldown = 50;
-    private int maxFireCooldown = 50;
-    private Room room = null;
+    static final private int MAX_FIRE_COOLDOWN = 50;
+    private int fireCooldown = MAX_FIRE_COOLDOWN;
+    private Room room;
 
     /**
      * Creates an instance of FiringEnemy
@@ -37,7 +37,7 @@ public class FiringEnemy extends Enemy implements AngleGetter
 
     private void shoot(final int x, final int y) {
 	float targetAngle = getAngle(x, y);
-	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
+	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());
 	int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
 	this.room.createProjectileAtPosition(EntityType.EVIL_ARROW, xPos, yPos, targetAngle);
     }
@@ -52,7 +52,7 @@ public class FiringEnemy extends Enemy implements AngleGetter
 	reduceFireCooldown();
 	if (fireCooldown <= 0) {
 	    shoot(playerX, playerY);
-	    fireCooldown = maxFireCooldown;
+	    fireCooldown = MAX_FIRE_COOLDOWN;
 	}
     }
 

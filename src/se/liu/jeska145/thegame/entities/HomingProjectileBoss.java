@@ -14,9 +14,9 @@ import java.awt.*;
  */
 public class HomingProjectileBoss extends Enemy implements AngleGetter
 {
-    private int fireCooldown = 50;
-    private int maxFireCooldown = 25;
-    private Room room = null;
+    static final private int MAX_FIRE_COOLDOWN = 25;
+    private int fireCooldown = MAX_FIRE_COOLDOWN * 2;
+    private Room room;
     private BossKillListener bossKillListener = null;
 
     public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
@@ -35,7 +35,7 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
     private void shoot(final int x, final int y) {
 	float targetAngle = getAngle(x, y);
 	float shotAngleOffsett = 0.8f;
-	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
+	int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());
 	int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
 	this.room.createProjectileAtPosition(EntityType.HOMING_PROJECTILE, xPos, yPos, targetAngle + shotAngleOffsett);
 	this.room.createProjectileAtPosition(EntityType.HOMING_PROJECTILE, xPos, yPos, targetAngle);
@@ -52,7 +52,7 @@ public class HomingProjectileBoss extends Enemy implements AngleGetter
 	reduceFireCooldown();
 	if (fireCooldown <= 0) {
 	    shoot(playerX, playerY);
-	    fireCooldown = maxFireCooldown;
+	    fireCooldown = MAX_FIRE_COOLDOWN;
 	}
     }
 

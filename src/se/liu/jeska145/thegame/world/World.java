@@ -20,7 +20,7 @@ public class World implements BossKillListener, GameOverListener
     private Dimension screenSize = RoomComponent.getScreenSize();
     private int roomWidth = screenSize.width;
     private int roomHeight = screenSize.height;
-    Section currentSection = null;
+    private Section currentSection = null;
     private int currentSectionIndex = 0;
     private Player player = null;
     private RoomViewer roomViewer = null;

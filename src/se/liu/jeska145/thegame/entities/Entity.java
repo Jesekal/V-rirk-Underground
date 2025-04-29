@@ -56,7 +56,11 @@ public abstract class Entity
 	this.position.setY(y);
     }
 
+
+
     public Position getPosition() {
 	return position;
     }
+
+
 }

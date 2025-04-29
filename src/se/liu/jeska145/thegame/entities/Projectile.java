@@ -12,9 +12,9 @@ import java.awt.*;
  */
 public abstract class Projectile extends Entity
 {
-    protected float angle = 0;
-    protected float speed = 0;
-    protected boolean friendly = false;
+    protected float angle;
+    protected float speed;
+    protected boolean friendly;
     protected boolean active;
 
 
@@ -33,10 +33,6 @@ public abstract class Projectile extends Entity
 	return friendly;
     }
 
-    public void turn(float angle) {
-	angle += this.angle;
-    }
-
     public boolean isActive() {
 	return active;
     }
@@ -46,12 +42,12 @@ public abstract class Projectile extends Entity
      *
      * @param direction The wall it hit. (ex: Left means it collided with the leftside of the room)
      */
-    public abstract void borderCollision(Direction direction);
+    public abstract void handleBorderCollision(Direction direction);
 
     /**
      * Logic for when the projectile collides with another entity.
      *
      * @param other The thing that the projectile collided with
      */
-    public abstract void entityCollision(Entity other);
+    public abstract void handleEntityCollision(Entity other);
 }

@@ -232,17 +232,17 @@ public class Room
 	    projectile.update();
 	    if (isBorderCollision(projectile)) {
 		Direction wall = getCollisionDirection(projectile);
-		projectile.borderCollision(wall);
+		projectile.handleBorderCollision(wall);
 	    }
 	    if (projectile.isFriendly()) {
 		for (final Enemy enemy : enemies) {
 		    if (isEntityCollision(projectile, enemy)) {
-			projectile.entityCollision(enemy);
+			projectile.handleEntityCollision(enemy);
 		    }
 		}
 	    }
 	    else if (isEntityCollision(projectile, player)) {
-		projectile.entityCollision(player);
+		projectile.handleEntityCollision(player);
 	    }
 	    if (!projectile.isActive()) {
 		it.remove();

@@ -16,15 +16,14 @@ import java.awt.*;
  */
 public class Player extends Entity implements AngleGetter
 {
-    private int initialMaxHp = 100;
-    private int initialMaxFireCooldown = 64;
+    final static int INITIAL_MAX_HP = 100;
+    final static int INITIAL_MAX_FIRE_COOLDOWN = 64;
     private ProjectileProperties initialProjectileProperties = new ProjectileProperties(1, 0);
-    private int speed = 5;
-    private int hp = initialMaxHp;
-    private int maxHp = initialMaxHp;
+    private int hp = INITIAL_MAX_HP;
+    private int maxHp = INITIAL_MAX_HP;
     private Room room = null;
     private int fireCooldown = 0;
-    private int maxFireCooldown = initialMaxFireCooldown;
+    private int maxFireCooldown = INITIAL_MAX_FIRE_COOLDOWN;
     private ProjectileProperties arrowProperties = initialProjectileProperties;
     private List<GameOverListener> gameOverListeners = new ArrayList<>();
 
@@ -58,6 +57,7 @@ public class Player extends Entity implements AngleGetter
     }
 
     public int getSpeed() {
+	final int speed = 6;
 	return speed;
     }
 
@@ -78,8 +78,8 @@ public class Player extends Entity implements AngleGetter
     }
 
     public void reset() {
-	this.maxHp = initialMaxHp;
-	this.maxFireCooldown = initialMaxFireCooldown;
+	this.maxHp = INITIAL_MAX_HP;
+	this.maxFireCooldown = INITIAL_MAX_FIRE_COOLDOWN;
 	this.hp = maxHp;
 	this.fireCooldown = 0;
 	this.arrowProperties = initialProjectileProperties;
@@ -116,7 +116,8 @@ public class Player extends Entity implements AngleGetter
 		setArrowProperties(currentProperties);
 		break;
 	    case HP_POWERUP:
-		setMaxHp(getMaxHp() + 50);
+		final int hpIncrease = 50;
+		setMaxHp(getMaxHp() + hpIncrease);
 		setHp(getMaxHp());
 		break;
 	}
@@ -131,7 +132,7 @@ public class Player extends Entity implements AngleGetter
     public void shoot(final int targetX, final int targetY) {
 	if (fireCooldown <= 0) {
 	    float targetAngle = getAngle(targetX, targetY);
-	    int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());;
+	    int xPos = getX() + getWidth() / 2 + (int) ( Math.cos(targetAngle) * getWidth());
 	    int yPos = getY() + getHeight() / 2 + (int) ( Math.sin(targetAngle) * getHeight());
 	    this.room.createProjectileAtPosition(EntityType.FRIENDLY_ARROW, xPos, yPos, targetAngle);
 	    fireCooldown = maxFireCooldown;
