@@ -13,10 +13,8 @@ import java.awt.event.ActionEvent;
  * @version 1.0
  */
 public class RoomViewer {
-    private Room room;
-    private JFrame frame = null;
+    private Room room = null;
     private RoomComponent roomComponent = null;
-    private Timer timer = null;
 
     /**
      * Creates an instance of roomviewer that will display a room with the help of a roomcomponent
@@ -35,7 +33,7 @@ public class RoomViewer {
      * Opens up a window that covers the screen and shows the game
      */
     public void show() {
-	frame = new JFrame("THE GAME");
+	JFrame frame = new JFrame("THE GAME");
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	frame.setLayout(new BorderLayout());
 	frame.setUndecorated(true);	//removes top bar
@@ -54,7 +52,7 @@ public class RoomViewer {
 	    }
 	};
 
-	timer = new Timer(50, doOneStep);
+	Timer timer = new Timer(50, doOneStep);
 	timer.setCoalesce(true);
 	timer.start();
     }

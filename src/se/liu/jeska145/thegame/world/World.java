@@ -17,12 +17,13 @@ import java.awt.*;
 public class World implements BossKillListener, GameOverListener
 {
     private static final int SECTION_SIZE = 3;
+    private static final int DIFFICULITY_MODIFIER = 10;
     private Dimension screenSize = RoomComponent.getScreenSize();
     private int roomWidth = screenSize.width;
     private int roomHeight = screenSize.height;
     private Section currentSection = null;
     private int currentSectionIndex = 0;
-    private Player player = null;
+    private Player player;
     private RoomViewer roomViewer = null;
 
     public World(final Player player) {
@@ -35,19 +36,15 @@ public class World implements BossKillListener, GameOverListener
     }
 
     private int getDifficulty() {
-        return (currentSectionIndex + 1) * 10;
+        return (currentSectionIndex + 1) * DIFFICULITY_MODIFIER;
     }
 
     public Player getPlayer() {
         return player;
     }
 
-    public Section getcurrentSection() {
+    public Section getCurrentSection() {
         return currentSection;
-    }
-
-    public void addGameOverListener(GameOverListener listener) {
-        getPlayer().addGameOverListener(listener);
     }
 
     /**
@@ -59,7 +56,7 @@ public class World implements BossKillListener, GameOverListener
         currentSection.setPlayer(player, 0, 0);
         player.setPosition(0,0);
         currentSection.setRoomViewer(roomViewer);
-        System.out.println(currentSection.getCurrentRoom().toString());
+        System.out.println(currentSection.getCurrentRoom());
         roomViewer.setRoom(currentSection.getCurrentRoom());
         for (HomingProjectileBoss boss : currentSection.getBosses()) {
             boss.setBossKillListener(this);

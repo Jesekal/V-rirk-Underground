@@ -7,8 +7,8 @@ package se.liu.jeska145.thegame.util;
  */
 public class ProjectileProperties
 {
-    private int pierce = 0;
-    private int bounces = 0;
+    private int pierce;
+    private int bounces;
 
     public ProjectileProperties(final int pierce, final int bounces) {
 	this.pierce = pierce;

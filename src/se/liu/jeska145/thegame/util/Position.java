@@ -30,11 +30,6 @@ public class Position {
 	this.y = y;
     }
 
-    public void move(int dx, int dy) {
-	this.x += dx;
-	this.y += dy;
-    }
-
     @Override
     public String toString() {
 	return "(" + x + ", " + y + ")";

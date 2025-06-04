@@ -22,7 +22,7 @@ import java.awt.*;
  */
 public class EntityMaker
 {
-    private Room room  = null;
+    private Room room;
     /**
      * Create new instance of {@code EntityMaker}
      *
@@ -42,7 +42,7 @@ public class EntityMaker
      * @throws IllegalArgumentException If type is not a recognized Enemy
      */
     public Enemy createEnemyAtPosition(final EntityType type, final int x, final int y) throws IllegalArgumentException {
-	Enemy e = null;
+	Enemy e;
 	switch (type) {
 	    case CHASING_ENEMY:
 		e = new ChasingEnemy(x, y, 10, 10, Color.YELLOW, 2);
@@ -69,9 +69,9 @@ public class EntityMaker
      * @throws IllegalArgumentException If type is not a recognized Projectile
      */
     public Projectile createProjectileAtPosition(final EntityType type, final int x, final int y, final float angle) throws IllegalArgumentException {
-	Projectile p = null;
-	int size = 4;
-	int offset = size/2;
+	Projectile p;
+	final int size = 4;
+	final int offset = size/2;
 	switch (type) {
 	    case FRIENDLY_ARROW:
 		ProjectileProperties properties = this.room.getProjectileProperties();
@@ -83,7 +83,7 @@ public class EntityMaker
 		p = new Arrow(x- offset, y- offset, size, size, Color.RED, 10, angle, false, 5, 1, 0);
 		break;
 	    case HOMING_PROJECTILE:
-		p = new HomingProjectile(x - offset, y - offset, size, size, Color.RED, angle, 10, false, room.getPlayer());
+		p = new HomingProjectile(x - offset, y - offset, size, size, Color.RED, angle, 10, false, room.getPlayer(), 10);
 		break;
 	    default:
 		throw new IllegalArgumentException(type + " is not a valid projectile");
@@ -92,8 +92,8 @@ public class EntityMaker
     }
 
     public Powerup createPowerupAtPosition(final EntityType type, final int x, final int y) throws IllegalArgumentException {
-	Color color = null;
-	int size = 8;
+	Color color;
+	final int size = 8;
 	switch (type) {
 	    case ATTACKSPEED_POWERUP:
 		color = Color.GREEN;

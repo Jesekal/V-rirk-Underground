@@ -13,12 +13,11 @@ import java.util.Objects;
  */
 public class HomingProjectile extends Projectile implements AngleGetter
 {
-    private Player target = null;
-    private int damage = 10;
+    private Player target;
     public HomingProjectile(final int x, final int y, final int width, final int height, final Color color, final float angle,
-			       final float speed, final boolean friendly, final Player target)
+			       final float speed, final boolean friendly, final Player target, final int damage)
     {
-	super(x, y, width, height, color, angle, speed, friendly);
+	super(x, y, width, height, color, angle, speed, friendly, damage);
 	this.target = target;
     }
     @Override
@@ -26,7 +25,7 @@ public class HomingProjectile extends Projectile implements AngleGetter
 	if (target != null) {
 	    float targetAngle = normalizeAngle(getAngle(target.getX(), target.getY()));
 	    float angleDifference = targetAngle - this.angle;
-	    float turnRate = 0.04f;
+	    final float turnRate = 0.04f;
 
 	    if (Math.abs(angleDifference) < turnRate) {
 		this.angle = targetAngle;
@@ -49,11 +48,9 @@ public class HomingProjectile extends Projectile implements AngleGetter
 	this.active = false;
     }
 
-    @Override public void handleEntityCollision(final Entity other) {
-	if (Objects.equals(other, target)) {
-	    this.active = false;
-	    target.changeHp(-damage);
-	}
+    @Override public void handleEntityCollision() {
+	this.active = false;
+	target.changeHp(-damage);
     }
 
     private float normalizeAngle(float angle) {

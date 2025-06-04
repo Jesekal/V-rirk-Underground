@@ -1,6 +1,5 @@
 package se.liu.jeska145.thegame.world;
 
-import se.liu.jeska145.thegame.entities.Enemy;
 import se.liu.jeska145.thegame.entities.HomingProjectileBoss;
 import se.liu.jeska145.thegame.entities.Player;
 import se.liu.jeska145.thegame.ui.RoomViewer;
@@ -27,8 +26,8 @@ public class Section implements RoomExitListener
     private Color backgroundColor;
     private int currentRow;
     private int currentCol;
-    private Player player;
-    private RoomViewer roomViewer;
+    private Player player = null;
+    private RoomViewer roomViewer = null;
 
     public Section(int rows, int cols, int roomWidth, int roomHeight, Color backgroundColor) {
 	this.rows = rows;

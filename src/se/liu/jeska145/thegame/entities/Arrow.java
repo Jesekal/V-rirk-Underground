@@ -31,11 +31,11 @@ public class Arrow extends Projectile
      */
     public Arrow(final int x, final int y, final int width, final int height, final Color color, final int speed, final float angle,
 		 final boolean friendly, final int damage, final int pierce, final int bounces) {
-	super(x, y, width, height, color, angle, speed, friendly);
-	this.damage = damage;
+	super(x, y, width, height, color, angle, speed, friendly, damage);
 	this.pierce = pierce;
 	this.bounces = bounces;
     }
+
 
     /**
      * Should be called each tick. Makes arrow travel in direction of its angle
@@ -72,23 +72,16 @@ public class Arrow extends Projectile
      * handles collision between self and other entities
      * @param other the entity that the arrow collided with
      */
-    @Override public void handleEntityCollision(final Entity other) {
+    @Override public void handleEntityCollision() {
 	if(isFriendly()) {
 	    //Friendly arrow should only collide with enemies
-	    if (other instanceof Enemy) {
-		((Enemy) other).damage(this.damage);
-		this.pierce--;
-		if (this.pierce <= 0) {
-		    this.active = false;
-		}
+	    this.pierce--;
+	    if (this.pierce <= 0) {
+		this.active = false;
 	    }
 	}
-	else if (other instanceof Player) {
-	    ((Player) other).changeHp(-damage);
+	else {
 	    this.active = false;
 	}
-	//All other entities, do not collide
-
     }
-
 }

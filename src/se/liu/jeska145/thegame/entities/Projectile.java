@@ -16,15 +16,22 @@ public abstract class Projectile extends Entity
     protected float speed;
     protected boolean friendly;
     protected boolean active;
+    protected int damage;
 
 
-    protected Projectile(final int x, final int y, final int width, final int height, final Color color, final float angle, final float speed, final boolean friendly)
+    protected Projectile(final int x, final int y, final int width, final int height, final Color color, final float angle, final float speed,
+			 final boolean friendly, final int damage)
     {
 	super(x, y, width, height, color);
 	this.angle = angle;
 	this.speed = speed;
 	this.friendly = friendly;
 	this.active = true;
+	this.damage = damage;
+    }
+
+    public int getDamage() {
+	return damage;
     }
 
     public abstract void update();
@@ -49,5 +56,5 @@ public abstract class Projectile extends Entity
      *
      * @param other The thing that the projectile collided with
      */
-    public abstract void handleEntityCollision(Entity other);
+    public abstract void handleEntityCollision();
 }

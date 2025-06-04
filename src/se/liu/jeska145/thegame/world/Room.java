@@ -36,7 +36,8 @@ public class Room
     private List<Powerup> powerups;
     private EntityMaker entityMaker;
     private boolean isActive = false;
-    private RoomExitListener exitListener;
+    private RoomExitListener roomExitListener = null;
+    private static final Random RANDOM = new Random();
 
 
     /**
@@ -86,7 +87,7 @@ public class Room
     public List<HomingProjectileBoss> getBosses () {
 	List<HomingProjectileBoss> bosses = new ArrayList<>();
 	for (Enemy enemy : enemies) {
-	    if (enemy instanceof HomingProjectileBoss) {
+	    if (enemy instanceof HomingProjectileBoss) {  //Filters out only the bosses
 		bosses.add((HomingProjectileBoss) enemy);
 	    }
 	}
@@ -108,7 +109,7 @@ public class Room
     }
 
     public void setRoomExitListener(RoomExitListener listener) {
-	this.exitListener = listener;
+	this.roomExitListener = listener;
     }
 
     @Override public String toString() {
@@ -130,30 +131,29 @@ public class Room
      * @param difficultyLevel corresponds to the amount of enemies in the room
      */
     public void generateContent(final int difficultyLevel) {
-	final Random random = new Random();
+
 	final List<EntityType> availableEnemies = List.of(EntityType.CHASING_ENEMY, EntityType.FIRING_ENEMY);
 
-	if (random.nextBoolean()) {	//Spawn a random powerup in half of rooms
+	if (RANDOM.nextBoolean()) {	//Spawn a random powerup in half of rooms
 	    final List<EntityType> availablePowerups =
 		    List.of(EntityType.ATTACKSPEED_POWERUP, EntityType.PIERCING_POWERUP, EntityType.HP_POWERUP, EntityType.BOUNCER_POWERUP);
-	    int spawningAction = random.nextInt(availablePowerups.size());
+	    int spawningAction = RANDOM.nextInt(availablePowerups.size());
 	    EntityType powerUpToSpawn = availablePowerups.get(spawningAction);
 	    createPowerupAtPosition(powerUpToSpawn, getWidth()/2, getHeight()/2);
 	}
 
 	for (int i = 0; i < difficultyLevel; i++) {
-	    int spawningAction = random.nextInt(availableEnemies.size());
+	    int spawningAction = RANDOM.nextInt(availableEnemies.size());
 	    EntityType enemyToSpawn = availableEnemies.get(spawningAction);
-	    int ypos = random.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
-	    int xpos = random.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
+	    int ypos = RANDOM.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
+	    int xpos = RANDOM.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
 	    createEnemyAtPosition(enemyToSpawn, xpos, ypos);
 	}
     }
 
     public void generateBoss(final int difficultyLevel) {
-	final Random random = new Random();
-	int ypos = random.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
-	int xpos = random.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
+	int ypos = RANDOM.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
+	int xpos = RANDOM.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
 	createEnemyAtPosition(EntityType.HOMING_PROJECTILE_BOSS, xpos, ypos);
     }
 
@@ -202,7 +202,6 @@ public class Room
 	    enemy.update(player.getX(), player.getY());
 	    if (isEntityCollision(enemy, player)) {
 		player.changeHp(enemy.getDamage() * -1);
-		//enemy.setDead(true);
 		System.out.println(player.getHp());
 	    }
 	    if (enemy.isDead()) {
@@ -237,12 +236,14 @@ public class Room
 	    if (projectile.isFriendly()) {
 		for (final Enemy enemy : enemies) {
 		    if (isEntityCollision(projectile, enemy)) {
-			projectile.handleEntityCollision(enemy);
+			projectile.handleEntityCollision();
+			enemy.damage(projectile.getDamage());
 		    }
 		}
 	    }
 	    else if (isEntityCollision(projectile, player)) {
-		projectile.handleEntityCollision(player);
+		projectile.handleEntityCollision();
+		getPlayer().changeHp(projectile.getDamage() * -1);
 	    }
 	    if (!projectile.isActive()) {
 		it.remove();
@@ -274,8 +275,8 @@ public class Room
 		throw new IllegalArgumentException("Unexpected direction: " + direction);
 	}
 	if (isBorderCollision(player)) {
-	    if (exitListener != null) {		//trying to exit room
-		exitListener.onRoomExit(direction);
+	    if (roomExitListener != null) {		//trying to exit room
+		roomExitListener.onRoomExit(direction);
 	    }
 
 	    //Move back if went outside and not into another room
