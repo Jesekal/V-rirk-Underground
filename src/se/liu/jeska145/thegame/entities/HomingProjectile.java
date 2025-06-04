@@ -4,7 +4,6 @@ import se.liu.jeska145.thegame.util.AngleGetter;
 import se.liu.jeska145.thegame.util.Direction;
 
 import java.awt.*;
-import java.util.Objects;
 
 /**
  *Homingprojectile is the projectile of one of the bss that has a homing effect on the player

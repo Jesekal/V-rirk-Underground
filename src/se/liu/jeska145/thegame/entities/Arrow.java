@@ -12,7 +12,6 @@ import java.awt.*;
  */
 public class Arrow extends Projectile
 {
-    private int damage;
     private int pierce;
     private int bounces;
 

@@ -17,12 +17,10 @@ import java.awt.*;
 public class Main
 {
     public static void main(String[] args) {
-	Dimension screenSize = RoomComponent.getScreenSize();
 	World world = new World(new Player(0, 0, 10, 10, Color.BLUE));
 	RoomViewer viewer = new RoomViewer();
 	world.setRoomViewer(viewer);
 	world.generateNextSection();
-	Section currentSection = world.getCurrentSection();
 	world.setRoomViewer(viewer);
 	viewer.show();
     }

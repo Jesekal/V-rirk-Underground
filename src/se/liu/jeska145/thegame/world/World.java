@@ -17,7 +17,7 @@ import java.awt.*;
 public class World implements BossKillListener, GameOverListener
 {
     private static final int SECTION_SIZE = 3;
-    private static final int DIFFICULITY_MODIFIER = 10;
+    private static final int DIFFICULTY_MODIFIER = 10;
     private Dimension screenSize = RoomComponent.getScreenSize();
     private int roomWidth = screenSize.width;
     private int roomHeight = screenSize.height;
@@ -36,11 +36,7 @@ public class World implements BossKillListener, GameOverListener
     }
 
     private int getDifficulty() {
-        return (currentSectionIndex + 1) * DIFFICULITY_MODIFIER;
-    }
-
-    public Player getPlayer() {
-        return player;
+        return (currentSectionIndex + 1) * DIFFICULTY_MODIFIER;
     }
 
     public Section getCurrentSection() {

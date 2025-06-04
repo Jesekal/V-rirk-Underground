@@ -14,7 +14,7 @@ import java.awt.event.ActionEvent;
  */
 public class RoomViewer {
     private Room room = null;
-    private RoomComponent roomComponent = null;
+    private RoomComponent roomComponent;
 
     /**
      * Creates an instance of roomviewer that will display a room with the help of a roomcomponent

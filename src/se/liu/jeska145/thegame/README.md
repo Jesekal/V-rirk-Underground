@@ -1,5 +1,6 @@
 Vörirk underground:
 2d-spel där spelaren navigerar mellan rum och besegrar fiender och samlar powerups.
+Spelet startas genom att köra main-filen
 
 Funktioner:
 - Spelaren kan röra sig inom rummets ramar och skjuta projektiler.
@@ -18,10 +19,3 @@ Katalogstruktur:
 │-- README.md        # Dokumentation
 
 TODO:
-- Dokumentation 
-- Fiende med distansattack (klar)
-- Powerups (klar)
-- Rum-skapar algorithm (lägg till powerups)
-- Röra sig mellan rum (klar)
-- Sektioner
-- Bossar
