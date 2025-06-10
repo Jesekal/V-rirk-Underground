@@ -38,7 +38,8 @@ public class Room
     private boolean isActive = false;
     private RoomExitListener roomExitListener = null;
     private static final Random RANDOM = new Random();
-
+    private static final float MAX_SPAWN_POSITION_MODIFIER = 0.75f;
+    private static final float MIN_SPAWN_POSITION_MODIFIER = 0.25f;
 
     /**
      * Creates an instace of a room
@@ -145,16 +146,16 @@ public class Room
 	for (int i = 0; i < difficultyLevel; i++) {
 	    int spawningAction = RANDOM.nextInt(availableEnemies.size());
 	    EntityType enemyToSpawn = availableEnemies.get(spawningAction);
-	    int ypos = RANDOM.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
-	    int xpos = RANDOM.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
-	    createEnemyAtPosition(enemyToSpawn, xpos, ypos);
+	    int yPos = RANDOM.nextInt((int) (getHeight()*MIN_SPAWN_POSITION_MODIFIER), (int) (getHeight() * MAX_SPAWN_POSITION_MODIFIER));
+	    int xPos = RANDOM.nextInt((int) (getWidth()*MIN_SPAWN_POSITION_MODIFIER), (int) (getWidth() * MAX_SPAWN_POSITION_MODIFIER));
+	    createEnemyAtPosition(enemyToSpawn, xPos, yPos);
 	}
     }
 
     public void generateBoss(final int difficultyLevel) {
-	    int ypos = RANDOM.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
-	    int xpos = RANDOM.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
-	    createBossAtPosition(xpos, ypos, difficultyLevel);
+	    int yPos = RANDOM.nextInt((int) (getHeight()*MIN_SPAWN_POSITION_MODIFIER), (int) (getHeight() * MAX_SPAWN_POSITION_MODIFIER));
+	    int xPos = RANDOM.nextInt((int) (getWidth()*MIN_SPAWN_POSITION_MODIFIER), (int) (getWidth() * MAX_SPAWN_POSITION_MODIFIER));
+	    createBossAtPosition(xPos, yPos, difficultyLevel);
     }
 
     public void createEnemyAtPosition(final EntityType type, final int x, final int y) {

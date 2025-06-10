@@ -21,7 +21,6 @@ public class World implements BossKillListener, GameOverListener
     private Dimension screenSize = RoomComponent.getScreenSize();
     private int roomWidth = screenSize.width;
     private int roomHeight = screenSize.height;
-    private Section currentSection = null;
     private int currentSectionIndex = 0;
     private Player player;
     private RoomViewer roomViewer = null;
@@ -43,7 +42,7 @@ public class World implements BossKillListener, GameOverListener
      * Generates and moves the player to a new section.
      */
     public void generateNextSection() {
-        currentSection = new Section(SECTION_SIZE, SECTION_SIZE, roomWidth, roomHeight, Color.BLACK);
+	Section currentSection = new Section(SECTION_SIZE, SECTION_SIZE, roomWidth, roomHeight, Color.BLACK);
         currentSection.generateRooms(getDifficulty());
         currentSection.setPlayer(player, 0, 0);
         player.setPosition(0,0);
