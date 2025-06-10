@@ -18,7 +18,7 @@ public class Player extends Entity implements AngleGetter
 {
     private final static int INITIAL_MAX_HP = 100;
     private final static int INITIAL_MAX_FIRE_COOLDOWN = 64;
-    private ProjectileProperties initialProjectileProperties = new ProjectileProperties(1, 0);
+    private final ProjectileProperties initialProjectileProperties = new ProjectileProperties(1, 0);
     private int hp = INITIAL_MAX_HP;
     private int maxHp = INITIAL_MAX_HP;
     private Room room = null;
