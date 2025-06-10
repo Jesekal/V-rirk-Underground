@@ -59,6 +59,10 @@ public class EntityMaker
 	return e;
     }
 
+    public HomingProjectileBoss createBossAtPosition(final int x, final int y, final int dc) throws IllegalArgumentException {
+	return new HomingProjectileBoss(x,y, 50, 50, Color.RED, dc, room);
+    }
+
     /**
      * Create new projectile with direction and position by given type.
      *

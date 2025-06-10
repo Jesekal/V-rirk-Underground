@@ -15,12 +15,13 @@ import java.awt.*;
 public class HomingProjectileBoss extends Enemy implements AngleGetter
 {
     static final private int MAX_FIRE_COOLDOWN = 25;
+    static final private int DC_MODIFIER = 2;
     private int fireCooldown = MAX_FIRE_COOLDOWN * 2;
     private Room room;
     private BossKillListener bossKillListener = null;
 
-    public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int damage, final Room room) {
-	super(x, y, width, height, color, damage, 5);
+    public HomingProjectileBoss(final int x, final int y, final int width, final int height, final Color color, final int dc, final Room room) {
+	super(x, y, width, height, color, dc/DC_MODIFIER, dc/DC_MODIFIER);
 	this.room = room;
     }
 

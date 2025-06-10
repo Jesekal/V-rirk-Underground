@@ -152,14 +152,19 @@ public class Room
     }
 
     public void generateBoss(final int difficultyLevel) {
-	int ypos = RANDOM.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
-	int xpos = RANDOM.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
-	createEnemyAtPosition(EntityType.HOMING_PROJECTILE_BOSS, xpos, ypos);
+	    int ypos = RANDOM.nextInt((int) (getHeight()*0.25), (int) (getHeight() * 0.75));
+	    int xpos = RANDOM.nextInt((int) (getWidth()*0.25), (int) (getWidth() * 0.75));
+	    createBossAtPosition(xpos, ypos, difficultyLevel);
     }
 
     public void createEnemyAtPosition(final EntityType type, final int x, final int y) {
 	Enemy enemy = entityMaker.createEnemyAtPosition(type, x, y);
 	addEnemy(enemy);
+    }
+
+    private void createBossAtPosition(final int x, final int y, final int dc) {
+	HomingProjectileBoss boss = entityMaker.createBossAtPosition(x, y, dc);
+	addEnemy(boss);
     }
 
     public void createProjectileAtPosition(final EntityType type, final int x, final int y, final float angle) {
