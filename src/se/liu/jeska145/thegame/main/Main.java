@@ -1,9 +1,7 @@
 package se.liu.jeska145.thegame.main;
 
-import se.liu.jeska145.thegame.ui.RoomComponent;
 import se.liu.jeska145.thegame.ui.RoomViewer;
 import se.liu.jeska145.thegame.entities.Player;
-import se.liu.jeska145.thegame.world.Section;
 import se.liu.jeska145.thegame.world.World;
 
 import java.awt.*;

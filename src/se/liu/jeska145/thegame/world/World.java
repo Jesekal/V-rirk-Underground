@@ -39,10 +39,6 @@ public class World implements BossKillListener, GameOverListener
         return (currentSectionIndex + 1) * DIFFICULTY_MODIFIER;
     }
 
-    public Section getCurrentSection() {
-        return currentSection;
-    }
-
     /**
      * Generates and moves the player to a new section.
      */
